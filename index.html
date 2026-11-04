@@ -3,429 +3,267 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Dashboard Hilos Interurbanos — Telconet</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<title>Hilos Interurbanos Telconet</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #f0f4f8;
+    --tn-navy: #0a2a86;
+    --tn-navy-2: #072070;
+    --tn-blue: #1d4ed8;
+    --tn-cyan: #0891b2;
+
+    --bg: #eef2f8;
     --surface: #ffffff;
-    --surface2: #e8eef4;
-    --border: #cbd5e1;
-    --text: #1e293b;
+    --surface-solid: #ffffff;
+    --surface2: #f5f8fc;
+    --border: #dfe6f0;
+    --border-strong: #9fb6e0;
+    --text: #0f1e3d;
     --text-muted: #64748b;
     --text-dim: #94a3b8;
 
-    --verde: #22c55e;
-    --verde-bg: rgba(34,197,94,0.12);
-    --verde-border: rgba(34,197,94,0.3);
-    --amarillo: #f59e0b;
-    --amarillo-bg: rgba(245,158,11,0.12);
-    --amarillo-border: rgba(245,158,11,0.3);
-    --naranja: #f97316;
-    --naranja-bg: rgba(249,115,22,0.12);
-    --naranja-border: rgba(249,115,22,0.3);
-    --rojo: #ef4444;
-    --rojo-bg: rgba(239,68,68,0.12);
-    --rojo-border: rgba(239,68,68,0.3);
-    --liberada: #38bdf8;
-    --liberada-bg: rgba(56,189,248,0.10);
+    --verde: #16a34a;   --verde-bg: #e3f5ea;   --verde-border: #b7e3c6;
+    --amarillo: #b7791f;--amarillo-bg: #fdf3dc;--amarillo-border: #f2dca4;
+    --naranja: #ea580c; --naranja-bg: #fdeee3; --naranja-border: #f8c9a8;
+    --rojo: #dc2626;    --rojo-bg: #fde8e8;    --rojo-border: #f5bcbc;
+    --liberada: #7c3aed;--liberada-bg: #efe9fd;--liberada-border: #d3c4fa;
+    --gris: #64748b;    --gris-bg: #eef1f5;    --gris-border: #d5dbe4;
+    --cian-bg: #def5fa; --cian-border: #b3e6f0;
 
-    --font: 'Inter', sans-serif;
-    --mono: 'JetBrains Mono', monospace;
+    --font: 'Inter', system-ui, sans-serif;
+    --mono: 'JetBrains Mono', ui-monospace, monospace;
   }
 
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body { height: 100%; background: var(--bg); color: var(--text); font-family: var(--font); }
+  html { background: var(--bg); }
+  body {
+    min-height: 100vh; color: var(--text); font-family: var(--font);
+    background-color: var(--bg);
+    background-image:
+      radial-gradient(circle at 1px 1px, rgba(29,78,216,0.10) 1px, transparent 1.6px),
+      radial-gradient(1000px 500px at 100% 0%, rgba(8,145,178,0.07), transparent 60%),
+      radial-gradient(900px 500px at 0% 100%, rgba(29,78,216,0.06), transparent 60%);
+    background-size: 26px 26px, auto, auto;
+    background-attachment: fixed;
+  }
 
   /* HEADER */
   header {
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 14px 24px;
-    background: var(--surface);
-    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 12px 24px;
+    background: linear-gradient(90deg, var(--tn-navy-2) 0%, var(--tn-navy) 100%);
+    box-shadow: 0 2px 10px rgba(7,32,112,0.25);
     position: sticky; top: 0; z-index: 100;
   }
-  .logo-area { display: flex; align-items: center; gap: 12px; }
-  .logo-icon {
-    width: 34px; height: 34px;
-    background: linear-gradient(135deg, #2563eb, #0ea5e9);
-    border-radius: 8px;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 16px;
-  }
-  .logo-text { font-size: 13px; font-weight: 600; letter-spacing: 0.02em; }
-  .logo-sub { font-size: 11px; color: var(--text-muted); font-weight: 400; margin-top: 1px; }
-  .header-meta { font-size: 11px; color: var(--text-muted); font-family: var(--mono); }
-  #reloj { color: #38bdf8; }
+  .logo-area { display: flex; align-items: center; gap: 14px; min-width: 0; }
+  .brand { font-weight: 800; font-size: 20px; letter-spacing: 0.06em; color: #fff; display: flex; align-items: center; gap: 8px; }
+  .brand-mark { width: 30px; height: 30px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.9); position: relative; flex-shrink: 0; }
+  .brand-mark::before, .brand-mark::after { content: ''; position: absolute; border-radius: 50%; }
+  .brand-mark::before { inset: 4px; border: 2px solid #7dd3fc; }
+  .brand-mark::after { inset: 9px; background: #fff; }
+  .brand-div { width: 1px; height: 28px; background: rgba(255,255,255,0.3); }
+  .logo-text { font-size: 13px; font-weight: 600; color: #fff; }
+  .logo-sub { font-size: 11px; color: rgba(214,226,255,0.8); margin-top: 1px; }
+  .header-meta { font-size: 11px; color: rgba(214,226,255,0.85); font-family: var(--mono); text-align: right; white-space: nowrap; }
+  .header-meta .fuente { display: block; font-size: 10px; color: rgba(214,226,255,0.65); }
+  #reloj { color: #fff; font-weight: 500; }
 
-  /* LAYOUT */
-  main { padding: 20px 24px 40px; max-width: 1600px; margin: 0 auto; }
+  main { padding: 22px 24px 40px; max-width: 1600px; margin: 0 auto; }
 
-  /* LEYENDA GLOBAL */
-  .leyenda-global {
-    display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 18px;
-    align-items: center;
+  .section-title {
+    font-size: 11px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.1em; color: var(--tn-navy);
+    margin: 4px 0 12px; display: flex; align-items: center; gap: 10px;
   }
-  .leyenda-global span { font-size: 11px; color: var(--text-muted); margin-right: 4px; }
-  .leg-chip {
-    display: flex; align-items: center; gap: 6px;
-    padding: 4px 10px; border-radius: 20px;
-    font-size: 11px; font-weight: 500; border: 1px solid;
-  }
+  .section-title::after { content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, var(--border-strong), transparent); }
+
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; box-shadow: 0 1px 3px rgba(15,30,61,0.05); }
+
+  /* KPIs */
+  .kpi-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 18px; }
+  .kpi-card { padding: 14px 16px; position: relative; overflow: hidden; }
+  .kpi-card::after { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: linear-gradient(90deg, var(--tn-navy), transparent); }
+  .kpi-label { font-size: 10px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 6px; }
+  .kpi-val { font-size: 28px; font-weight: 700; font-family: var(--mono); line-height: 1; }
+  .kpi-sub { font-size: 11px; color: var(--text-muted); margin-top: 6px; }
+  .delta { font-family: var(--mono); font-size: 11px; font-weight: 600; margin-left: 6px; }
+  .delta.up { color: var(--verde); } .delta.down { color: var(--rojo); } .delta.flat { color: var(--text-dim); }
+
+  /* LEYENDA */
+  .leyenda-global { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 18px; align-items: center; }
+  .leyenda-global > span { font-size: 11px; color: var(--text-muted); margin-right: 4px; }
+  .leg-chip { display: flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 20px; font-size: 11px; font-weight: 600; border: 1px solid; }
   .leg-dot { width: 8px; height: 8px; border-radius: 50%; }
 
-  /* SECCIÓN MAPA */
-  .section-title {
-    font-size: 11px; font-weight: 600; text-transform: uppercase;
-    letter-spacing: 0.08em; color: var(--text-muted);
-    margin-bottom: 12px; display: flex; align-items: center; gap: 8px;
-  }
-  .section-title::after {
-    content: ''; flex: 1; height: 1px; background: var(--border);
-  }
+  /* MAPA */
+  .map-container { padding: 14px; margin-bottom: 22px; overflow: hidden; }
+  #mapa-svg { width: 100%; height: auto; display: block; }
+  #mapa-svg line.ruta { cursor: pointer; transition: stroke-width 0.15s; }
+  #mapa-svg line.ruta:hover { stroke-width: 5; }
+  .map-foot { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; font-size: 10.5px; color: var(--text-muted); margin-top: 8px; }
 
-  .map-container {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 16px;
-    margin-bottom: 20px;
-    overflow: hidden;
-  }
-
-  #mapa-svg {
-    width: 100%; height: auto;
-    display: block;
-  }
-
-  /* Tooltip */
   #tooltip {
-    position: fixed;
-    background: var(--surface2);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 10px 14px;
-    font-size: 12px;
-    pointer-events: none;
-    z-index: 999;
-    display: none;
-    max-width: 260px;
-    box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+    position: fixed; background: #fff; border: 1px solid var(--border);
+    border-radius: 10px; padding: 10px 14px; font-size: 12px; pointer-events: none;
+    z-index: 999; display: none; max-width: 270px; box-shadow: 0 10px 28px rgba(15,30,61,0.18);
   }
-  #tooltip .tt-ruta { font-weight: 600; font-size: 13px; margin-bottom: 4px; }
+  #tooltip .tt-ruta { font-weight: 700; font-size: 13px; margin-bottom: 4px; }
   #tooltip .tt-nodos { color: var(--text-muted); font-size: 11px; margin-bottom: 6px; }
   #tooltip .tt-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
-  #tooltip .tt-stat { font-size: 11px; }
-  #tooltip .tt-stat span { color: var(--text-muted); display: block; font-size: 10px; }
+  #tooltip .tt-stat { font-size: 12px; font-family: var(--mono); font-weight: 600; }
+  #tooltip .tt-stat span { color: var(--text-muted); display: block; font-size: 10px; font-family: var(--font); font-weight: 400; }
 
-  /* FILTROS */
-  .filtros {
-    display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap;
-    align-items: center;
-  }
-  .filtro-btn {
-    padding: 5px 12px; border-radius: 6px; border: 1px solid var(--border);
-    background: var(--surface); color: var(--text-muted);
-    font-size: 11px; font-weight: 500; cursor: pointer;
-    font-family: var(--font); transition: all 0.15s;
-  }
-  .filtro-btn:hover, .filtro-btn.active {
-    background: var(--surface2); color: var(--text); border-color: #4a6fa5;
-  }
-  .filtro-label { font-size: 11px; color: var(--text-muted); }
-
-  /* GRID TARJETAS */
-  .rutas-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-    gap: 10px;
-    margin-bottom: 28px;
-  }
-
-  .ruta-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 12px 14px;
-    cursor: pointer;
-    transition: border-color 0.15s, background 0.15s;
-    position: relative;
-    overflow: hidden;
-  }
-  .ruta-card::before {
-    content: ''; position: absolute; left: 0; top: 0; bottom: 0;
-    width: 3px; border-radius: 8px 0 0 8px;
-  }
-  .ruta-card.verde::before { background: var(--verde); }
-  .ruta-card.amarillo::before { background: var(--amarillo); }
-  .ruta-card.naranja::before { background: var(--naranja); }
-  .ruta-card.rojo::before { background: var(--rojo); }
-  .ruta-card.liberada::before { background: var(--liberada); }
-  .ruta-card:hover { border-color: #4a6fa5; background: var(--surface2); }
-
-  .card-nombre {
-    font-size: 12px; font-weight: 600; margin-bottom: 2px;
-    padding-left: 2px;
-    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-  }
-  .card-nodos {
-    font-size: 10px; color: var(--text-muted); margin-bottom: 10px;
-    padding-left: 2px;
-    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-  }
-
-  .card-bar-wrap {
-    background: rgba(255,255,255,0.06);
-    border-radius: 4px; height: 6px; margin-bottom: 8px; overflow: hidden;
-  }
-  .card-bar { height: 100%; border-radius: 4px; transition: width 0.4s ease; }
-
-  .card-nums {
-    display: flex; justify-content: space-between; align-items: flex-end;
-  }
-  .card-pct {
-    font-size: 18px; font-weight: 700; font-family: var(--mono);
-    line-height: 1;
-  }
-  .card-detail {
-    font-size: 10px; color: var(--text-muted); text-align: right; line-height: 1.5;
-  }
-
-  .card-badge {
-    font-size: 9px; font-weight: 600; text-transform: uppercase;
-    letter-spacing: 0.06em;
-    padding: 2px 6px; border-radius: 4px;
-    position: absolute; top: 10px; right: 10px;
-  }
-
-  /* RANGOS INDICADORES */
-  .rangos-grid {
-    display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px;
-    margin-bottom: 0;
-  }
-  @media (max-width: 700px) { .rangos-grid { grid-template-columns: repeat(2,1fr); } }
-
-  .rango-card {
-    background: var(--surface); border: 1px solid var(--border);
-    border-radius: 10px; padding: 16px 18px;
-    cursor: pointer; transition: border-color 0.18s, transform 0.12s;
-    position: relative; overflow: hidden; user-select: none;
-  }
-  .rango-card::before {
-    content:''; position:absolute; left:0; top:0; bottom:0;
-    width:4px; border-radius:10px 0 0 10px;
-  }
-  .rango-card.verde::before  { background: var(--verde); }
+  /* RANGOS */
+  .rangos-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+  .rango-card { padding: 16px 18px; cursor: pointer; transition: border-color 0.18s, transform 0.12s, background 0.18s, box-shadow 0.18s; position: relative; overflow: hidden; user-select: none; }
+  .rango-card::before { content:''; position:absolute; left:0; top:0; bottom:0; width:4px; }
+  .rango-card.verde::before { background: var(--verde); }
   .rango-card.amarillo::before { background: var(--amarillo); }
-  .rango-card.naranja::before  { background: var(--naranja); }
-  .rango-card.rojo::before   { background: var(--rojo); }
-  .rango-card:hover { border-color: #4a6fa5; transform: translateY(-1px); }
-  .rango-card.activo.verde  { border-color: var(--verde);   background: var(--verde-bg); }
+  .rango-card.naranja::before { background: var(--naranja); }
+  .rango-card.rojo::before { background: var(--rojo); }
+  .rango-card.liberada::before { background: var(--liberada); }
+  .rango-card:hover { border-color: var(--border-strong); transform: translateY(-1px); box-shadow: 0 6px 16px rgba(15,30,61,0.08); }
+  .rango-card.activo.verde { border-color: var(--verde); background: var(--verde-bg); }
   .rango-card.activo.amarillo { border-color: var(--amarillo); background: var(--amarillo-bg); }
-  .rango-card.activo.naranja  { border-color: var(--naranja);  background: var(--naranja-bg); }
-  .rango-card.activo.rojo   { border-color: var(--rojo);    background: var(--rojo-bg); }
-
-  .rango-label { font-size: 10px; text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 6px; font-weight: 600; }
-  .rango-val   { font-size: 40px; font-weight: 700; font-family: var(--mono); line-height: 1; margin-bottom: 4px; }
+  .rango-card.activo.naranja { border-color: var(--naranja); background: var(--naranja-bg); }
+  .rango-card.activo.rojo { border-color: var(--rojo); background: var(--rojo-bg); }
+  .rango-card.activo.liberada { border-color: var(--liberada); background: var(--liberada-bg); }
+  .rango-label { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 6px; font-weight: 700; }
+  .rango-val { font-size: 38px; font-weight: 700; font-family: var(--mono); line-height: 1; margin-bottom: 4px; }
   .rango-rango { font-size: 11px; color: var(--text-muted); margin-bottom: 2px; }
-  .rango-sub   { font-size: 10px; color: var(--text-muted); }
-  .rango-chevron {
-    position: absolute; right: 14px; top: 50%; transform: translateY(-50%);
-    font-size: 14px; color: var(--text-dim); transition: transform 0.2s;
-  }
+  .rango-sub { font-size: 10.5px; color: var(--text-muted); }
+  .rango-chevron { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); font-size: 18px; color: var(--text-dim); transition: transform 0.2s; }
   .rango-card.activo .rango-chevron { transform: translateY(-50%) rotate(90deg); }
 
-  /* PANEL DESPLEGABLE */
-  .panel-rutas {
-    overflow: hidden; max-height: 0;
-    transition: max-height 0.35s ease, opacity 0.25s ease;
-    opacity: 0;
-  }
-  .panel-rutas.abierto { max-height: 900px; opacity: 1; }
-  .panel-inner {
-    background: var(--surface2); border: 1px solid var(--border);
-    border-radius: 10px; margin-top: 12px; padding: 16px;
-  }
-  .panel-titulo {
-    font-size: 11px; font-weight: 600; color: var(--text-muted);
-    text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 12px;
-  }
-  .panel-grid {
-    display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 8px;
-  }
-  .panel-item {
-    background: var(--surface); border: 1px solid var(--border);
-    border-radius: 8px; padding: 11px 13px; cursor: pointer;
-    transition: border-color 0.15s;
-    position: relative; overflow: hidden;
-  }
-  .panel-item::before {
-    content:''; position:absolute; left:0; top:0; bottom:0; width:3px; border-radius:8px 0 0 8px;
-  }
-  .panel-item.verde::before  { background: var(--verde); }
+  .panel-rutas { overflow: hidden; max-height: 0; transition: max-height 0.35s ease, opacity 0.25s ease; opacity: 0; }
+  .panel-rutas.abierto { max-height: 2000px; opacity: 1; }
+  .panel-inner { background: var(--surface2); border: 1px solid var(--border); border-radius: 12px; margin-top: 12px; padding: 16px; }
+  .panel-titulo { font-size: 11px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 12px; }
+  .panel-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px; }
+  .panel-item { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 11px 13px; cursor: pointer; transition: border-color 0.15s, box-shadow 0.15s; position: relative; overflow: hidden; }
+  .panel-item::before { content:''; position:absolute; left:0; top:0; bottom:0; width:3px; }
+  .panel-item.verde::before { background: var(--verde); }
   .panel-item.amarillo::before { background: var(--amarillo); }
-  .panel-item.naranja::before  { background: var(--naranja); }
-  .panel-item.rojo::before   { background: var(--rojo); }
+  .panel-item.naranja::before { background: var(--naranja); }
+  .panel-item.rojo::before { background: var(--rojo); }
   .panel-item.liberada::before { background: var(--liberada); }
-  .panel-item:hover { border-color: #4a6fa5; }
-  .pi-nombre { font-size: 12px; font-weight: 600; margin-bottom: 2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-  .pi-nodos  { font-size: 10px; color: var(--text-muted); margin-bottom: 8px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-  .pi-bar-wrap { background: rgba(255,255,255,0.06); border-radius:3px; height:4px; margin-bottom:6px; overflow:hidden; }
+  .panel-item:hover { border-color: var(--border-strong); box-shadow: 0 4px 12px rgba(15,30,61,0.08); }
+  .pi-nombre { font-size: 12px; font-weight: 700; margin-bottom: 2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .pi-nodos { font-size: 10px; color: var(--text-muted); margin-bottom: 8px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .pi-bar-wrap { background: #e8edf5; border-radius:3px; height:5px; margin-bottom:6px; overflow:hidden; }
   .pi-bar { height:100%; border-radius:3px; }
   .pi-nums { display:flex; justify-content:space-between; align-items:center; }
-  .pi-pct  { font-size:16px; font-weight:700; font-family:var(--mono); }
-  .pi-det  { font-size:10px; color:var(--text-muted); text-align:right; line-height:1.4; }
+  .pi-pct { font-size:16px; font-weight:700; font-family:var(--mono); }
+  .pi-det { font-size:10px; color:var(--text-muted); text-align:right; line-height:1.4; }
+  .pi-new { position:absolute; top:8px; right:8px; font-size:9px; font-weight:700; padding:1px 5px; border-radius:4px; background: var(--verde-bg); color: var(--verde); border:1px solid var(--verde-border); }
 
-  /* RESUMEN SUPERIOR (ahora solo para totales globales) */
-  .kpi-row {
-    display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px;
-    margin-bottom: 20px;
-  }
-  @media (max-width: 700px) { .kpi-row { grid-template-columns: repeat(2,1fr); } }
+  /* INTERVENCIONES */
+  .interv-resumen { display: grid; grid-template-columns: 1.4fr 1fr; gap: 12px; margin-bottom: 14px; }
+  .bars-card, .estado-card { padding: 18px 20px; }
+  .mini-title { font-size: 12px; font-weight: 600; margin-bottom: 12px; }
+  .mini-title span { color: var(--text-muted); font-weight: 400; font-size: 11px; margin-left: 6px; }
+  .bar-row { display: grid; grid-template-columns: 82px 1fr 64px; align-items: center; gap: 10px; margin-bottom: 9px; font-size: 11.5px; }
+  .bar-row .lbl { color: var(--text-muted); }
+  .bar-track { height: 14px; background: #eef2f8; border-radius: 4px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 4px; background: linear-gradient(90deg, var(--tn-navy), #2563eb); }
+  .bar-fill.planif { background: repeating-linear-gradient(45deg, #f6d98f 0 6px, #fdf3dc 6px 12px); }
+  .bar-row .val { font-family: var(--mono); font-weight: 700; text-align: right; }
+  .estado-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .estado-box { border-radius: 10px; padding: 14px 12px; text-align: center; border: 1px solid; }
+  .estado-box .v { font-size: 26px; font-weight: 700; font-family: var(--mono); line-height: 1; }
+  .estado-box .l { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; margin-top: 6px; }
+  .estado-total { margin-top: 12px; font-size: 11.5px; color: var(--text-muted); }
+  .estado-total strong { color: var(--text); font-family: var(--mono); }
 
-  .kpi-card {
-    background: var(--surface); border: 1px solid var(--border);
-    border-radius: 8px; padding: 14px 16px;
-  }
-  .kpi-label { font-size: 10px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 6px; }
-  .kpi-val { font-size: 26px; font-weight: 700; font-family: var(--mono); line-height: 1; }
-  .kpi-sub { font-size: 10px; color: var(--text-muted); margin-top: 4px; }
+  .hist-selector { padding: 16px 20px; margin-bottom: 14px; }
+  .hist-top { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+  .hist-label { font-size: 14px; font-weight: 700; }
+  .hist-label span { display: block; color: var(--text-muted); font-weight: 400; font-size: 11px; margin-top: 2px; }
+  .mes-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+  .mes-tab { padding: 7px 14px; border-radius: 8px; border: 1px solid var(--border); background: #fff; color: var(--text-muted); font-size: 12px; font-weight: 600; cursor: pointer; font-family: var(--font); transition: all 0.15s; position: relative; }
+  .mes-tab:hover { color: var(--text); border-color: var(--border-strong); }
+  .mes-tab.activo { background: var(--tn-navy); color: #fff; border-color: var(--tn-navy); box-shadow: 0 0 0 3px rgba(10,42,134,0.15); }
+  .mes-tab .mes-badge { position: absolute; top: -8px; right: -6px; background: var(--verde); color: #fff; font-size: 9px; font-weight: 700; border-radius: 10px; padding: 1px 5px; line-height: 1.4; }
+  .mes-tab .mes-badge.planif { background: #f59e0b; color: #fff; }
+  .mes-tab .tag { display:block; font-size: 9px; font-weight: 500; opacity: 0.75; margin-top: 1px; }
 
-  /* SELECTOR DE MES HISTÓRICO */
-  .hist-selector {
-    background: var(--surface); border: 1px solid var(--border);
-    border-radius: 10px; padding: 16px 20px; margin-bottom: 20px;
-  }
-  .hist-top {
-    display: flex; align-items: center; justify-content: space-between;
-    flex-wrap: wrap; gap: 12px;
-  }
-  .hist-label { font-size: 12px; font-weight: 600; }
-  .hist-label span { color: var(--text-muted); font-weight: 400; font-size: 11px; margin-left: 8px; }
-
-  .mes-tabs { display: flex; gap: 6px; }
-  .mes-tab {
-    padding: 6px 14px; border-radius: 6px;
-    border: 1px solid var(--border);
-    background: var(--surface2); color: var(--text-muted);
-    font-size: 12px; font-weight: 500; cursor: pointer;
-    font-family: var(--font); transition: all 0.15s;
-    position: relative;
-  }
-  .mes-tab:hover { color: var(--text); border-color: #4a6fa5; }
-  .mes-tab.activo {
-    background: #dbeafe; color: #1d4ed8;
-    border-color: #2563eb; font-weight: 600;
-  }
-  .mes-tab .mes-badge {
-    position: absolute; top: -5px; right: -5px;
-    background: var(--verde); color: #000;
-    font-size: 8px; font-weight: 700; border-radius: 10px;
-    padding: 1px 4px; line-height: 1.4;
-  }
-  .mes-tab.planif .mes-badge { background: var(--amarillo); }
-
-  .hist-info {
-    margin-top: 10px; padding: 8px 12px;
-    background: var(--surface2); border-radius: 7px;
-    font-size: 11px; color: var(--text-muted);
-    display: flex; align-items: center; gap: 8px;
-  }
+  .hist-info { margin-top: 12px; padding: 10px 12px; background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; font-size: 11.5px; color: var(--text-muted); }
   .hist-info strong { color: var(--text); }
-  .hist-interv-lista { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
-  .hist-interv-chip {
-    font-size: 10px; padding: 3px 8px; border-radius: 4px;
-    border: 1px solid var(--verde-border); background: var(--verde-bg); color: var(--verde);
-  }
-  .hist-interv-chip.planif {
-    border-color: var(--amarillo-border); background: var(--amarillo-bg); color: var(--amarillo);
-  }
+  .nota { margin-top: 8px; padding: 8px 10px; border-radius: 6px; font-size: 11.5px; line-height: 1.5; }
+  .nota.warn { background: var(--amarillo-bg); border: 1px solid var(--amarillo-border); color: #7a4f0c; }
+  .nota.info { background: #e6eefc; border: 1px solid #c3d4f6; color: #1e3a8a; }
 
-  /* HISTORIAL — tabla de intervenciones */
-  .interv-wrap {
-    background: var(--surface); border: 1px solid var(--border);
-    border-radius: 10px; padding: 16px; margin-bottom: 20px; overflow-x: auto;
-  }
-  table { width: 100%; border-collapse: collapse; font-size: 12px; }
-  thead th {
-    text-align: left; padding: 6px 10px; font-size: 10px; font-weight: 600;
-    text-transform: uppercase; letter-spacing: 0.07em; color: var(--text-muted);
-    border-bottom: 1px solid var(--border);
-  }
-  tbody td { padding: 7px 10px; border-bottom: 1px solid rgba(255,255,255,0.04); vertical-align: middle; }
+  .interv-wrap { padding: 18px; margin-bottom: 20px; overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 12px; min-width: 640px; }
+  thead th { text-align: left; padding: 8px 10px; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: var(--text-muted); border-bottom: 1px solid var(--border); background: var(--surface2); }
+  tbody td { padding: 9px 10px; border-bottom: 1px solid #eef2f7; vertical-align: middle; }
   tbody tr:last-child td { border-bottom: none; }
-  tbody tr:hover td { background: var(--surface2); }
+  tbody tr:hover td { background: #f5f8fd; }
+  .badge-estado { display: inline-block; padding: 2px 8px; border-radius: 20px; font-size: 10px; font-weight: 700; border: 1px solid; }
+  .badge-ejecutado { background: var(--verde-bg); color: var(--verde); border-color: var(--verde-border); }
+  .badge-planificado { background: var(--amarillo-bg); color: var(--amarillo); border-color: var(--amarillo-border); }
+  .badge-cancelado { background: var(--gris-bg); color: var(--gris); border-color: var(--gris-border); }
+  .ruta-link { color: var(--tn-blue); cursor: pointer; text-decoration: underline dotted; text-underline-offset: 3px; }
+  .ruta-nolink { color: var(--text-muted); }
+  .refl { font-size: 10.5px; font-family: var(--mono); font-weight: 600; }
 
-  .badge-estado { display: inline-block; padding: 2px 8px; border-radius: 20px; font-size: 10px; font-weight: 600; }
-  .badge-ejecutado   { background: var(--verde-bg);   color: var(--verde);   border: 1px solid var(--verde-border); }
-  .badge-planificada { background: var(--amarillo-bg); color: var(--amarillo); border: 1px solid var(--amarillo-border); }
-
-  /* DETALLE HILO MODAL */
-  .modal-overlay {
-    position: fixed; inset: 0; background: rgba(0,0,0,0.7);
-    z-index: 200; display: none; align-items: center; justify-content: center;
-    padding: 20px;
-  }
+  /* MODAL */
+  .modal-overlay { position: fixed; inset: 0; background: rgba(15,30,61,0.45); z-index: 200; display: none; align-items: center; justify-content: center; padding: 16px; }
   .modal-overlay.open { display: flex; }
-  .modal {
-    background: var(--surface); border: 1px solid var(--border);
-    border-radius: 12px; width: 100%; max-width: 700px; max-height: 85vh;
-    overflow-y: auto; padding: 22px;
-  }
-  .modal-header {
-    display: flex; justify-content: space-between; align-items: flex-start;
-    margin-bottom: 16px;
-  }
-  .modal-title { font-size: 15px; font-weight: 700; }
-  .modal-sub { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
-  .modal-close {
-    background: none; border: none; color: var(--text-muted);
-    font-size: 18px; cursor: pointer; line-height: 1; padding: 2px 6px;
-  }
+  .modal { background: #fff; border: 1px solid var(--border); border-radius: 14px; width: 100%; max-width: 720px; max-height: 88vh; overflow-y: auto; padding: 22px; box-shadow: 0 20px 60px rgba(15,30,61,0.3); }
+  .modal-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14px; gap: 10px; }
+  .modal-title { font-size: 16px; font-weight: 700; }
+  .modal-sub { font-size: 11px; color: var(--text-muted); margin-top: 3px; line-height: 1.5; }
+  .modal-close { background: none; border: none; color: var(--text-muted); font-size: 18px; cursor: pointer; line-height: 1; padding: 2px 6px; }
   .modal-close:hover { color: var(--text); }
-
-  .hilo-grid {
-    display: grid; grid-template-columns: repeat(auto-fill, minmax(90px, 1fr)); gap: 6px;
-  }
-  .hilo-chip {
-    border-radius: 5px; padding: 5px 6px;
-    font-size: 10px; font-family: var(--mono);
-    border: 1px solid;
-    text-align: center; line-height: 1.4;
-  }
-  .hilo-chip.ok { background: var(--verde-bg); border-color: var(--verde-border); color: var(--verde); }
-  .hilo-chip.caido { background: var(--rojo-bg); border-color: var(--rojo-border); color: #fca5a5; }
-  .hilo-chip.ocupado { background: var(--amarillo-bg); border-color: var(--amarillo-border); color: var(--amarillo); }
-  .hilo-chip.atenuado { background: var(--naranja-bg); border-color: var(--naranja-border); color: var(--naranja); }
-  .hilo-num { font-weight: 700; font-size: 9px; color: var(--text-muted); }
-
-  .modal-stats {
-    display: grid; grid-template-columns: repeat(4,1fr); gap: 10px;
-    margin-bottom: 16px;
-  }
-  .mstat { background: var(--surface2); border-radius: 6px; padding: 10px 12px; text-align: center; }
+  .modal-stats { display: grid; grid-template-columns: repeat(4,1fr); gap: 10px; margin-bottom: 14px; }
+  .mstat { background: var(--surface2); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; text-align: center; }
   .mstat-val { font-size: 20px; font-weight: 700; font-family: var(--mono); }
   .mstat-lbl { font-size: 10px; color: var(--text-muted); margin-top: 2px; }
+  .modal-meta { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; font-size: 11px; }
+  .modal-meta div { color: var(--text-muted); }
+  .modal-meta strong { display: block; color: var(--text); font-weight: 700; margin-top: 2px; font-size: 12px; }
+  .modal-hist { margin-bottom: 14px; }
+  .modal-hist table { min-width: 0; }
+  .hilo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(78px, 1fr)); gap: 6px; }
+  .hilo-chip { border-radius: 6px; padding: 5px 6px; font-size: 10px; font-family: var(--mono); font-weight: 600; border: 1px solid; text-align: center; line-height: 1.4; }
+  .hilo-chip.ok { background: var(--verde-bg); border-color: var(--verde-border); color: var(--verde); }
+  .hilo-chip.caido { background: var(--rojo-bg); border-color: var(--rojo-border); color: var(--rojo); }
+  .hilo-chip.ocupado { background: var(--amarillo-bg); border-color: var(--amarillo-border); color: var(--amarillo); }
+  .hilo-num { font-weight: 700; font-size: 9px; color: var(--text-muted); }
 
-  footer {
-    text-align: center; font-size: 10px; color: var(--text-dim);
-    padding: 20px; border-top: 1px solid var(--border);
-    font-family: var(--mono);
+  footer { text-align: center; font-size: 10.5px; color: var(--text-muted); padding: 20px 16px; border-top: 1px solid var(--border); background: rgba(255,255,255,0.6); }
+
+  @media (max-width: 1100px) { .rangos-grid { grid-template-columns: repeat(3, 1fr); }  }
+  @media (max-width: 860px) { .interv-resumen { grid-template-columns: 1fr; } }
+  @media (max-width: 700px) {
+    header { padding: 10px 16px; }
+    .brand-div, .logo-sub { display: none; }
+    main { padding: 16px 16px 32px; }
+    .kpi-row { grid-template-columns: repeat(2,1fr); }
+    .rangos-grid { grid-template-columns: repeat(2, 1fr); }
+    .modal-stats { grid-template-columns: repeat(2,1fr); }
+    .modal-meta { grid-template-columns: repeat(2,1fr); }
+    .kpi-val { font-size: 22px; }
+    .rango-val { font-size: 30px; }
   }
 </style>
+
 </head>
 <body>
 
 <header>
   <div class="logo-area">
-    <div class="logo-icon">🌐</div>
+    <div class="brand"><div class="brand-mark"></div>TELCONET</div>
+    <div class="brand-div"></div>
     <div>
-      <div class="logo-text">TELCONET — Rutas Interurbanas</div>
-      <div class="logo-sub">Estado de hilos · Región Cuenca / Morona Santiago</div>
+      <div class="logo-text">Rutas Interurbanas · Estado de hilos</div>
+      <div class="logo-sub">Región Austro — Azuay · Cañar · Morona Santiago</div>
     </div>
   </div>
   <div class="header-meta">
-    Actualizado: <span id="reloj">--:--</span>
+    <span id="reloj">--:--</span>
+    <span class="fuente">Fuente: RESUMEN DE HILOS INTERURBANOS2.xlsx</span>
   </div>
 </header>
 
@@ -434,44 +272,30 @@
   <div class="tt-nodos" id="tt-nodos"></div>
   <div class="tt-stats">
     <div class="tt-stat"><span>Disponibles</span><span id="tt-disp"></span></div>
-    <div class="tt-stat"><span>Activos</span><span id="tt-act"></span></div>
-    <div class="tt-stat"><span>Total fibras</span><span id="tt-total"></span></div>
+    <div class="tt-stat"><span>Ocupados</span><span id="tt-act"></span></div>
+    <div class="tt-stat"><span>Atenuados</span><span id="tt-aten"></span></div>
     <div class="tt-stat"><span>Disponibilidad</span><span id="tt-pct"></span></div>
   </div>
 </div>
 
 <main>
-
-  <!-- KPIs GLOBALES -->
   <div class="kpi-row" id="kpi-row"></div>
 
-  <!-- LEYENDA -->
   <div class="leyenda-global">
     <span>Estado:</span>
-    <div class="leg-chip" style="background:var(--verde-bg);border-color:var(--verde-border);color:var(--verde)">
-      <div class="leg-dot" style="background:var(--verde)"></div>75–100% Disponible
-    </div>
-    <div class="leg-chip" style="background:var(--amarillo-bg);border-color:var(--amarillo-border);color:var(--amarillo)">
-      <div class="leg-dot" style="background:var(--amarillo)"></div>50–75% Medio
-    </div>
-    <div class="leg-chip" style="background:var(--naranja-bg);border-color:var(--naranja-border);color:var(--naranja)">
-      <div class="leg-dot" style="background:var(--naranja)"></div>25–50% Bajo
-    </div>
-    <div class="leg-chip" style="background:var(--rojo-bg);border-color:var(--rojo-border);color:var(--rojo)">
-      <div class="leg-dot" style="background:var(--rojo)"></div>&lt;25% Crítico
-    </div>
-    <div class="leg-chip" style="background:var(--liberada-bg);border-color:rgba(56,189,248,0.3);color:var(--liberada)">
-      <div class="leg-dot" style="background:var(--liberada)"></div>Liberada
-    </div>
+    <div class="leg-chip" style="background:var(--verde-bg);border-color:var(--verde-border);color:var(--verde)"><div class="leg-dot" style="background:var(--verde)"></div>75–100% Disponible</div>
+    <div class="leg-chip" style="background:var(--amarillo-bg);border-color:var(--amarillo-border);color:var(--amarillo)"><div class="leg-dot" style="background:var(--amarillo)"></div>50–75% Medio</div>
+    <div class="leg-chip" style="background:var(--naranja-bg);border-color:var(--naranja-border);color:var(--naranja)"><div class="leg-dot" style="background:var(--naranja)"></div>25–50% Bajo</div>
+    <div class="leg-chip" style="background:var(--rojo-bg);border-color:var(--rojo-border);color:var(--rojo)"><div class="leg-dot" style="background:var(--rojo)"></div>&lt;25% Crítico</div>
+    <div class="leg-chip" style="background:var(--liberada-bg);border-color:var(--liberada-border);color:var(--liberada)"><div class="leg-dot" style="background:var(--liberada)"></div>Liberada</div>
   </div>
 
-  <!-- MAPA -->
   <div class="section-title">Mapa de rutas de fibra óptica</div>
-  <div class="map-container">
+  <div class="map-container card">
     <svg id="mapa-svg" viewBox="0 0 900 580" xmlns="http://www.w3.org/2000/svg"></svg>
+    <div class="map-foot"><span>Esquema por coordenadas de nodos (línea recta inicio → fin). Clic en una ruta para ver el detalle.</span><span id="map-estado"></span></div>
   </div>
 
-  <!-- INDICADORES DE RANGO -->
   <div class="section-title">Estado de disponibilidad por rango</div>
   <div class="rangos-grid" id="rangos-grid"></div>
   <div class="panel-rutas" id="panel-rutas">
@@ -481,110 +305,117 @@
     </div>
   </div>
 
-  <!-- SELECTOR DE MES HISTÓRICO -->
-  <div class="section-title">Histórico de intervenciones</div>
-  <div class="hist-selector">
+  <div class="section-title" style="margin-top:26px">Intervenciones</div>
+  <div class="interv-resumen">
+    <div class="bars-card card">
+      <div class="mini-title">Hilos recuperados por mes <span>intervenciones ejecutadas</span></div>
+      <div id="bars"></div>
+    </div>
+    <div class="estado-card card">
+      <div class="mini-title">Trabajos por estado <span>Jul – Nov</span></div>
+      <div class="estado-grid" id="estado-grid"></div>
+      <div class="estado-total" id="estado-total"></div>
+    </div>
+  </div>
+
+  <div class="hist-selector card">
     <div class="hist-top">
       <div class="hist-label">Vista temporal
-        <span>Selecciona un mes para ver el estado de los hilos en ese período</span>
+        <span>Cada mes muestra el estado de los hilos al inicio del mes y los trabajos realizados en él</span>
       </div>
       <div class="mes-tabs" id="mes-tabs"></div>
     </div>
-    <div class="hist-info" id="hist-info" style="display:none"></div>
+    <div class="hist-info" id="hist-info"></div>
   </div>
 
-  <!-- Tabla de intervenciones del mes -->
-  <div class="interv-wrap" id="interv-wrap" style="display:none">
+  <div class="interv-wrap card" id="interv-wrap">
     <div style="font-size:13px;font-weight:600;margin-bottom:12px;" id="interv-titulo"></div>
     <table id="tabla-interv">
-      <thead>
-        <tr>
-          <th>Semana</th><th>Trabajo</th><th>Ruta intervenida</th>
-          <th>Estado</th><th>Hilos recuperados</th>
-        </tr>
-      </thead>
+      <thead><tr><th>Semana</th><th>Trabajo</th><th>Ruta intervenida</th><th>Estado</th><th>Hilos recuperados</th><th id="th-refl">Reflejado en Resumen</th></tr></thead>
       <tbody></tbody>
     </table>
   </div>
-
 </main>
 
-<!-- MODAL DETALLE -->
 <div class="modal-overlay" id="modal-overlay" onclick="cerrarModal(event)">
-  <div class="modal" id="modal-content">
+  <div class="modal">
     <div class="modal-header">
       <div>
         <div class="modal-title" id="modal-title"></div>
         <div class="modal-sub" id="modal-sub"></div>
       </div>
-      <button class="modal-close" onclick="document.getElementById('modal-overlay').classList.remove('open')">✕</button>
+      <button class="modal-close" onclick="document.getElementById('modal-overlay').classList.remove('open')" aria-label="Cerrar">✕</button>
     </div>
     <div class="modal-stats" id="modal-stats"></div>
-    <div style="font-size:11px;color:var(--text-muted);margin-bottom:10px;">Estado por hilo:</div>
+    <div class="modal-meta" id="modal-meta"></div>
+    <div class="modal-hist" id="modal-hist"></div>
+    <div style="font-size:11px;color:var(--text-muted);margin-bottom:10px;">Distribución de hilos (representación según totales):</div>
     <div class="hilo-grid" id="hilo-grid"></div>
   </div>
 </div>
 
-<footer>TELCONET S.A. · Infraestructura Interurbana · Región Cuenca / Morona Santiago · Generado con datos operativos</footer>
+<footer>TELCONET S.A. · Infraestructura Interurbana · Región Austro · Datos: Resumen + Intervención (Excel vigente)</footer>
 
 <script>
-// ─── DATOS ───────────────────────────────────────────────────────────────────
-
-const RUTAS = [
-  {n:"CUENCA - CANAR 01",inicio:"BELLAVISTA",fin:"COLON CAÑAR",lat1:-2.88882,lng1:-79.01262,lat2:-2.56605,lng2:-78.93819,fibra:48,activos:13,disp:13,aten:22,pct:0.2708,estado:"ACTIVA",prov:"AZUAY",cuad:"CUE INT 01"},
-  {n:"CUENCA - SIGSIG 01",inicio:"BELLAVISTA",fin:"SIGSIG",lat1:-2.88882,lng1:-79.01262,lat2:-3.05056,lng2:-78.79314,fibra:48,activos:14,disp:16,aten:18,pct:0.3333,estado:"ACTIVA",prov:"AZUAY",cuad:"CUE INT 01"},
-  {n:"GUALACEO - SAN JUAN 01",inicio:"GUALACEO",fin:"SAN JUAN",lat1:-2.88874,lng1:-78.77959,lat2:-3.05056,lng2:-78.79314,fibra:48,activos:6,disp:23,aten:19,pct:0.4792,estado:"ACTIVA",prov:"AZUAY",cuad:"CUE INT 01"},
-  {n:"CUENCA - PAHUANCAY 01",inicio:"BELLAVISTA",fin:"PAHUANCAY",lat1:-2.88882,lng1:-79.01262,lat2:-2.63619,lng2:-78.60204,fibra:48,activos:7,disp:14,aten:27,pct:0.2917,estado:"ACTIVA",prov:"AZUAY",cuad:"CUE INT 02"},
-  {n:"CUENCA - GIRON 01",inicio:"BELLAVISTA",fin:"GIRON",lat1:-2.88882,lng1:-79.01262,lat2:-3.16077,lng2:-79.14601,fibra:48,activos:12,disp:9,aten:27,pct:0.1875,estado:"ACTIVA",prov:"AZUAY",cuad:"CUE INT 02"},
-  {n:"CUENCA - GUALACEO 01",inicio:"BELLAVISTA",fin:"GUALACEO",lat1:-2.88882,lng1:-79.01262,lat2:-2.88874,lng2:-78.77959,fibra:48,activos:0,disp:48,aten:0,pct:1.0,estado:"LIBERADA",prov:"AZUAY",cuad:"CUE INT 02"},
-  {n:"CUENCA - JIMA 01",inicio:"BELLAVISTA",fin:"JIMA",lat1:-2.88882,lng1:-79.01262,lat2:-3.14298,lng2:-79.02134,fibra:48,activos:11,disp:4,aten:33,pct:0.0833,estado:"ACTIVA",prov:"AZUAY",cuad:"CUE INT 03"},
-  {n:"CUENCA - CANAR 02",inicio:"BELLAVISTA",fin:"COLON CAÑAR",lat1:-2.88882,lng1:-79.01262,lat2:-2.56605,lng2:-78.93819,fibra:48,activos:13,disp:13,aten:22,pct:0.2708,estado:"ACTIVA",prov:"AZUAY",cuad:"CUE INT 03"},
-  {n:"AZOGUES - PAUTE 01",inicio:"HOSTAL",fin:"PAUTE",lat1:-2.73959,lng1:-78.84528,lat2:-2.77629,lng2:-78.76040,fibra:48,activos:2,disp:34,aten:12,pct:0.7083,estado:"ACTIVA",prov:"CAÑAR",cuad:"CUE INT 03"},
-  {n:"GUALACEO - SIGSIG 01",inicio:"GUALACEO",fin:"SIGSIG",lat1:-2.92041,lng1:-78.77479,lat2:-3.05056,lng2:-78.79314,fibra:48,activos:7,disp:41,aten:0,pct:0.8542,estado:"ACTIVA",prov:"AZUAY",cuad:"CUE INT 04"},
-  {n:"VILLAFLOR - PAUTE 01",inicio:"MAN DER 12",fin:"PAUTE",lat1:-2.83352,lng1:-78.87874,lat2:-2.77629,lng2:-78.76040,fibra:24,activos:2,disp:10,aten:12,pct:0.4167,estado:"ACTIVA",prov:"AZUAY",cuad:"CUE INT 04"},
-  {n:"CUENCA - MOLLETURO 01",inicio:"BELLAVISTA",fin:"MOLLETURO",lat1:-2.88882,lng1:-79.01262,lat2:-2.76742,lng2:-79.39618,fibra:48,activos:2,disp:36,aten:10,pct:0.75,estado:"ACTIVA",prov:"AZUAY",cuad:"CUE INT 04"},
-  {n:"ZHUD - CAÑAR 01",inicio:"ZHUD",fin:"COLON CAÑAR",lat1:-2.45963,lng1:-79.00428,lat2:-2.56605,lng2:-78.93819,fibra:12,activos:6,disp:6,aten:0,pct:0.5,estado:"ACTIVA",prov:"CAÑAR",cuad:"ZHU INT 01"},
-  {n:"ZHUD - COMPUD 01",inicio:"ZHUD",fin:"CHUNCHI",lat1:-2.45963,lng1:-79.00428,lat2:-2.28877,lng2:-78.92027,fibra:48,activos:8,disp:39,aten:1,pct:0.8125,estado:"ACTIVA",prov:"CAÑAR",cuad:"ZHU INT 01"},
-  {n:"ZHUD - CAÑAR 02",inicio:"ZHUD",fin:"CAÑAR",lat1:-2.45963,lng1:-79.00428,lat2:-2.56605,lng2:-78.93818,fibra:24,activos:1,disp:7,aten:16,pct:0.2917,estado:"ACTIVA",prov:"CAÑAR",cuad:"ZHU INT 01"},
-  {n:"NABON - JIMA 01",inicio:"NABON",fin:"MANGA LA RAMADA",lat1:-3.34054,lng1:-79.06593,lat2:-3.25473,lng2:-79.06882,fibra:48,activos:7,disp:14,aten:27,pct:0.2917,estado:"ACTIVA",prov:"AZUAY",cuad:"ONA INT 01"},
-  {n:"NABON - OÑA 01",inicio:"NABON",fin:"MANGA LA PAZ",lat1:-3.34054,lng1:-79.06593,lat2:-3.31111,lng2:-79.13757,fibra:48,activos:11,disp:4,aten:33,pct:0.0833,estado:"ACTIVA",prov:"AZUAY",cuad:"ONA INT 01"},
-  {n:"ONA - JIMA 01",inicio:"JIMA",fin:"ONA",lat1:-3.14298,lng1:-79.02134,lat2:-3.47177,lng2:-79.15456,fibra:48,activos:11,disp:4,aten:33,pct:0.0833,estado:"ACTIVA",prov:"AZUAY",cuad:"ONA INT 01"},
-  {n:"GUALLETURO - TRONCAL 01",inicio:"GUALLETURO",fin:"TRONCAL",lat1:-2.52574,lng1:-79.13060,lat2:-2.43022,lng2:-79.33714,fibra:48,activos:1,disp:38,aten:9,pct:0.7917,estado:"ACTIVA",prov:"CAÑAR",cuad:"GLT INT 01"},
-  {n:"GUALLETURO - ZHUD 01",inicio:"GUALLETURO",fin:"MANGA DERIVACION",lat1:-2.52574,lng1:-79.13060,lat2:-2.46697,lng2:-79.10625,fibra:48,activos:2,disp:26,aten:20,pct:0.5417,estado:"ACTIVA",prov:"CAÑAR",cuad:"GLT INT 01"},
-  {n:"ZHUD - TRONCAL 01",inicio:"JAVIN",fin:"ZHUD",lat1:-2.46697,lng1:-79.10625,lat2:-2.45963,lng2:-79.00428,fibra:48,activos:7,disp:29,aten:12,pct:0.6042,estado:"ACTIVA",prov:"CAÑAR",cuad:"GLT INT 01"},
-  {n:"SANTA ISABEL - GIRON 01",inicio:"SANTA ISABEL",fin:"GIRON",lat1:-3.27513,lng1:-79.31399,lat2:-3.16077,lng2:-79.14601,fibra:48,activos:9,disp:35,aten:4,pct:0.7292,estado:"ACTIVA",prov:"AZUAY",cuad:"STA INT 01"},
-  {n:"GIRON - SAN FERNANDO 01",inicio:"GIRON",fin:"SAN FERNANDO",lat1:-3.16077,lng1:-79.14601,lat2:-3.14645,lng2:-79.25162,fibra:24,activos:6,disp:3,aten:15,pct:0.125,estado:"ACTIVA",prov:"AZUAY",cuad:"STA INT 01"},
-  {n:"SAN FERNANDO - SANTA ISABEL 01",inicio:"SAN FERNANDO",fin:"SANTA ISABEL DER",lat1:-3.14645,lng1:-79.25162,lat2:-3.24748,lng2:-79.23580,fibra:48,activos:1,disp:43,aten:4,pct:0.8958,estado:"ACTIVA",prov:"AZUAY",cuad:"STA INT 01"},
-  {n:"SANTA ISABEL - CASACAY 01",inicio:"SANTA ISABEL",fin:"CASACAY",lat1:-3.27513,lng1:-79.31399,lat2:-3.31060,lng2:-79.52983,fibra:48,activos:12,disp:15,aten:21,pct:0.3125,estado:"ACTIVA",prov:"AZUAY",cuad:"STA INT 01"},
-  {n:"SANTA ISABEL - PUCARA 01",inicio:"SANTA ISABEL",fin:"PUCARA",lat1:-3.27513,lng1:-79.31399,lat2:-3.22312,lng2:-79.47091,fibra:48,activos:3,disp:10,aten:35,pct:0.2083,estado:"ACTIVA",prov:"AZUAY",cuad:"STA INT 02"},
-  {n:"SANTA ISABEL - PUCARA 02",inicio:"SANTA ISABEL",fin:"PUCARA",lat1:-3.27513,lng1:-79.31399,lat2:-3.30963,lng2:-79.51054,fibra:48,activos:0,disp:48,aten:0,pct:1.0,estado:"LIBERADA",prov:"AZUAY",cuad:"STA INT 02"},
-  {n:"MACAS - CHUWITAYO 01",inicio:"MACAS",fin:"CHUWITAYO",lat1:-2.31206,lng1:-78.12151,lat2:-1.90897,lng2:-77.81399,fibra:48,activos:10,disp:23,aten:15,pct:0.4792,estado:"ACTIVA",prov:"MORONA SANTIAGO",cuad:"SUC INT 02"},
-  {n:"MACAS - MENDEZ 01",inicio:"MACAS",fin:"MENDEZ",lat1:-2.31206,lng1:-78.12151,lat2:-2.71979,lng2:-78.32010,fibra:48,activos:6,disp:39,aten:3,pct:0.8125,estado:"ACTIVA",prov:"MORONA SANTIAGO",cuad:"SUC INT 01"},
-  {n:"MENDEZ - TIWINZA 01",inicio:"MENDEZ",fin:"TIWINZA",lat1:-2.71979,lng1:-78.32010,lat2:-3.04850,lng2:-78.00558,fibra:48,activos:4,disp:32,aten:12,pct:0.6667,estado:"ACTIVA",prov:"MORONA SANTIAGO",cuad:"SUC INT 01"},
-  {n:"SANTA ANA - LOGROÑO 01",inicio:"SANTA ANA",fin:"LOGROÑO",lat1:-2.30385,lng1:-78.10007,lat2:-2.64565,lng2:-78.20460,fibra:48,activos:12,disp:24,aten:12,pct:0.5,estado:"ACTIVA",prov:"MORONA SANTIAGO",cuad:"SUC INT 02"},
-  {n:"MENDEZ - PAHUANCAY 01",inicio:"MENDEZ",fin:"PAHUANCAY",lat1:-2.71979,lng1:-78.32010,lat2:-2.63619,lng2:-78.60204,fibra:48,activos:6,disp:25,aten:17,pct:0.5208,estado:"ACTIVA",prov:"MORONA SANTIAGO",cuad:"SUC INT 01"},
-  {n:"MENDEZ - SAN JUAN BOSCO 01",inicio:"MENDEZ",fin:"SAN JUAN BOSCO",lat1:-2.71979,lng1:-78.32010,lat2:-3.12220,lng2:-78.53993,fibra:48,activos:4,disp:30,aten:14,pct:0.625,estado:"ACTIVA",prov:"MORONA SANTIAGO",cuad:"SUC INT 02"},
-  {n:"LIMON - GUALACEO 01",inicio:"LIMON",fin:"GUALACEO",lat1:-2.97108,lng1:-78.43200,lat2:-2.88874,lng2:-78.77959,fibra:24,activos:0,disp:24,aten:0,pct:1.0,estado:"ACTIVA",prov:"MORONA SANTIAGO",cuad:"CUE INT 04"},
-  {n:"LIMON - GUALAQUIZA 01",inicio:"LIMON",fin:"GUALAQUIZA",lat1:-2.97108,lng1:-78.43200,lat2:-3.40493,lng2:-78.57734,fibra:48,activos:0,disp:48,aten:0,pct:1.0,estado:"LIBERADA",prov:"MORONA SANTIAGO",cuad:"GQZ INT 01"},
-  {n:"GUALAQUIZA - SIGSIG 01",inicio:"GUALAQUIZA",fin:"SIGSIG",lat1:-3.40493,lng1:-78.57734,lat2:-3.05056,lng2:-78.79314,fibra:12,activos:9,disp:1,aten:2,pct:0.0833,estado:"ACTIVA",prov:"MORONA SANTIAGO",cuad:"GQZ INT 01"},
-  {n:"GUALAQUIZA - SAN JUAN BOSCO 01",inicio:"GUALAQUIZA",fin:"SAN JUAN BOSCO",lat1:-3.40493,lng1:-78.57734,lat2:-3.12220,lng2:-78.53993,fibra:48,activos:6,disp:40,aten:2,pct:0.8333,estado:"ACTIVA",prov:"MORONA SANTIAGO",cuad:"GQZ INT 01"},
-  {n:"GUALACEO - ÑUÑURCO 01",inicio:"GUALACEO",fin:"ÑUÑURCO",lat1:-2.88874,lng1:-78.77959,lat2:-2.76150,lng2:-78.67185,fibra:48,activos:2,disp:46,aten:0,pct:0.9583,estado:"ACTIVA",prov:"AZUAY",cuad:"CUE INT 02"},
-];
-
-const INTERVENCIONES = [
-  {sem:4,mes:7,trabajo:"Revisión de mangas",  estado:"EJECUTADO",  ruta:"CUE-Bellavista Cuenca (A)/Giron (NE)-F01-BB",                        hilos:5},
-  {sem:4,mes:7,trabajo:"Revisión de mangas",  estado:"EJECUTADO",  ruta:"SISB-Giron(E)/Santa Isabel(O)-F01-BB",                                hilos:5},
-  {sem:3,mes:7,trabajo:"Cambio de tramo",     estado:"EJECUTADO",  ruta:"CNR-Gualleturo cue (E)/Zhud (O)-La Troncal 2 (O)-F02-D02-DB",         hilos:24},
-  {sem:1,mes:8,trabajo:"Revisión de mangas",  estado:"EJECUTADO",  ruta:"CUE-Bellavista Cuenca (A)/Sigsig (E)-F01-BB",                          hilos:6},
-  {sem:2,mes:8,trabajo:"Estandarización ODF", estado:"EJECUTADO",  ruta:"PAU-Villaflor (NE)/Paute(O)-F01-BB",                                   hilos:12},
-  {sem:4,mes:8,trabajo:"Revisión de mangas",  estado:"EJECUTADO",  ruta:"CNR-Gualleturo cue (E)/La Troncal 2 (O)-Zhud (O)-F01-D01-DB",         hilos:36},
-  {sem:1,mes:9,trabajo:"Revisión de mangas",  estado:"PLANIFICADA",ruta:"CUE-Nabon (E)-Oña (O)/Bellavista Cuenca (A)-F01-B",                    hilos:null},
-  {sem:2,mes:9,trabajo:"Cambio de tramo",     estado:"EJECUTADO",  ruta:"CNR-La Troncal 2 (E)/Zhud (O)-F01-BB",                                 hilos:11},
-  {sem:3,mes:9,trabajo:"Cambio de tramo",     estado:"PLANIFICADA",ruta:"NBON-Nabon (E)-Oña (O)/Bellavista Cuenca (A)-F01-D01-DB",              hilos:null},
-];
+// ─── DATOS (generados desde RESUMEN DE HILOS INTERURBANOS2.xlsx) ─────────────
+const RUTAS = [{"n": "CUENCA - CANAR 01", "nom": "CUE-Bellavista Cuenca (A)/ColonCañar (NE)-F01-BB", "dist": 65, "cuad": "CUE INT 01", "estado": "ACTIVA", "fibra": 48, "activos": 13, "disp": 13, "aten": 22, "pct": 0.2708, "inicio": "BELLAVISTA", "fin": "COLON CAÑAR", "lat1": -2.88881554, "lng1": -79.0126183, "lat2": -2.56605, "lng2": -78.938187, "prov": "AZUAY"},
+  {"n": "CUENCA - SIGSIG 01", "nom": "CUE-Bellavista Cuenca (A)/Sigsig (E)-F01-BB", "dist": 55, "cuad": "CUE INT 01", "estado": "ACTIVA", "fibra": 48, "activos": 14, "disp": 16, "aten": 18, "pct": 0.3333, "inicio": "BELLAVISTA", "fin": "SIGSIG", "lat1": -2.88881554, "lng1": -79.0126183, "lat2": -3.050557, "lng2": -78.793136, "prov": "AZUAY"},
+  {"n": "GUALACEO - SAN JUAN 01", "nom": "GLCO-Gualaceo (E)/Bellavista Cuenca (A)-Sigsig (E)-F02-BB", "dist": 20, "cuad": "CUE INT 01", "estado": "ACTIVA", "fibra": 48, "activos": 6, "disp": 23, "aten": 19, "pct": 0.4792, "inicio": "GUALACEO", "fin": "SAN JUAN", "lat1": -2.88873583, "lng1": -78.779591, "lat2": -3.050557, "lng2": -78.793136, "prov": "AZUAY"},
+  {"n": "CUENCA - PAGUANCAY 01", "nom": "CUE-Bellavista Cuenca (A)/Pahuancay (O)-F01-BB", "dist": 85, "cuad": "CUE INT 02", "estado": "ACTIVA", "fibra": 48, "activos": 7, "disp": 14, "aten": 27, "pct": 0.2917, "inicio": "BELLAVISTA", "fin": "PAHUANCAY", "lat1": -2.88881554, "lng1": -79.0126183, "lat2": -2.636189, "lng2": -78.602039, "prov": "AZUAY"},
+  {"n": "CUENCA - GIRON 01", "nom": "CUE-Bellavista Cuenca (A)/Giron (NE)-F01-BB", "dist": 50, "cuad": "CUE INT 02", "estado": "ACTIVA", "fibra": 48, "activos": 12, "disp": 9, "aten": 27, "pct": 0.1875, "inicio": "BELLAVISTA", "fin": "GIRON", "lat1": -2.88881554, "lng1": -79.0126183, "lat2": -3.160773, "lng2": -79.146007, "prov": "AZUAY"},
+  {"n": "CUENCA - GUALACEO 01", "nom": "CUE-Bellavista Cuenca (A)/Gualaceo (E)-F01-BB", "dist": 65, "cuad": "CUE INT 02", "estado": "LIBERADA", "fibra": 48, "activos": 0, "disp": 48, "aten": 0, "pct": 1.0, "inicio": "BELLAVISTA", "fin": "GUALACEO", "lat1": -2.88881554, "lng1": -79.0126183, "lat2": -2.888735, "lng2": -78.779591, "prov": "AZUAY"},
+  {"n": "CUENCA - JIMA 01", "nom": "CUE-Bellavista Cuenca (A)/Oña (O)-F01-BB", "dist": 50, "cuad": "CUE INT 03", "estado": "ACTIVA", "fibra": 48, "activos": 11, "disp": 4, "aten": 33, "pct": 0.0833, "inicio": "BELLAVISTA", "fin": "JIMA", "lat1": -2.88881554, "lng1": -79.0126183, "lat2": -3.142976, "lng2": -79.021337, "prov": "AZUAY"},
+  {"n": "CUENCA - CANAR 02", "nom": "CUE-Bellavista Cuenca (A)/Colon Cañar (NE)-F02-BB", "dist": 70, "cuad": "CUE INT 03", "estado": "ACTIVA", "fibra": 48, "activos": 13, "disp": 13, "aten": 22, "pct": 0.2708, "inicio": "BELLAVISTA", "fin": "COLON CAÑAR", "lat1": -2.8888155, "lng1": -79.0126183, "lat2": -2.56605, "lng2": -78.938187, "prov": "AZUAY"},
+  {"n": "AZOGUES - PAUTE 01", "nom": "CNR-Hostal Azogues (E)/Paute (E)-F01-BB", "dist": 30, "cuad": "CUE INT 03", "estado": "ACTIVA", "fibra": 48, "activos": 2, "disp": 34, "aten": 12, "pct": 0.7083, "inicio": "HOSTAL", "fin": "PAUTE", "lat1": -2.739587, "lng1": -78.845278, "lat2": -2.7762931, "lng2": -78.7604, "prov": "CAÑAR"},
+  {"n": "GUALACEO - SIGSIG 01", "nom": "GLCO-Gualaceo (E)/Bellavista Cuenca (A)-Sigsig (E)-F02-BB", "dist": 40, "cuad": "CUE INT 04", "estado": "ACTIVA", "fibra": 48, "activos": 7, "disp": 41, "aten": 0, "pct": 0.8542, "inicio": "GUALACEO", "fin": "SIGSIG", "lat1": -2.920409, "lng1": -78.774787, "lat2": -3.050557, "lng2": -78.793136, "prov": "AZUAY"},
+  {"n": "VILLAFLOR - PAUTE 01", "nom": "PAU-Villaflor (NE)/Paute(O)-F01-BB", "dist": 30, "cuad": "CUE INT 04", "estado": "ACTIVA", "fibra": 24, "activos": 2, "disp": 10, "aten": 12, "pct": 0.4167, "inicio": "MAN DER 12", "fin": "PAUTE", "lat1": -2.833523, "lng1": -78.878739, "lat2": -2.776293, "lng2": -78.7604, "prov": "AZUAY"},
+  {"n": "CUENCA - MOLLETURO 01", "nom": "CUE-Bellavista Cuenca (A)/Molleturo (O)-F01-BB", "dist": 65, "cuad": "CUE INT 04", "estado": "ACTIVA", "fibra": 48, "activos": 2, "disp": 36, "aten": 10, "pct": 0.75, "inicio": "BELLAVISTA", "fin": "MOLLETURO", "lat1": -2.8888155, "lng1": -79.0126183, "lat2": -2.767416, "lng2": -79.396177, "prov": "AZUAY"},
+  {"n": "ZHUD - CAÑAR 01", "nom": "CNR-Zhud (O)/Tambo cue (NE)-F01-BB", "dist": 30, "cuad": "ZHU INT 01", "estado": "ACTIVA", "fibra": 12, "activos": 6, "disp": 6, "aten": 0, "pct": 0.5, "inicio": "ZHUD", "fin": "COLON CAÑAR", "lat1": -2.459628, "lng1": -79.004278, "lat2": -2.56605, "lng2": -78.938187, "prov": "CAÑAR"},
+  {"n": "ZHUD - COMPUD 01", "nom": "ALA-Alausi SDH (O)/Zhud (O)-F01-BB", "dist": 40, "cuad": "ZHU INT 01", "estado": "ACTIVA", "fibra": 48, "activos": 8, "disp": 39, "aten": 1, "pct": 0.8125, "inicio": "ZHUD", "fin": "CHUNCHI", "lat1": -2.459628, "lng1": -79.004278, "lat2": -2.288765, "lng2": -78.920267, "prov": "CAÑAR"},
+  {"n": "ZHUD - CAÑAR 02", "nom": "CNR-Zhud (O)/Colon Canar (NE)-F02-BB", "dist": 30, "cuad": "ZHU INT 01", "estado": "ACTIVA", "fibra": 24, "activos": 1, "disp": 7, "aten": 16, "pct": 0.2917, "inicio": "ZHUD", "fin": "CAÑAR", "lat1": -2.459628, "lng1": -79.004278, "lat2": -2.566052, "lng2": -78.938177, "prov": "CAÑAR"},
+  {"n": "NABON - JIMA 01", "nom": "NBN-Nabon (E)-Bellavista Cuenca (A)/Oña (O)/F01-D02-DB", "dist": 20, "cuad": "ONA INT 01", "estado": "ACTIVA", "fibra": 48, "activos": 7, "disp": 14, "aten": 27, "pct": 0.2917, "inicio": "NABON", "fin": "MANGA LA RAMADA", "lat1": -3.340539, "lng1": -79.065932, "lat2": -3.254734, "lng2": -79.068823, "prov": "AZUAY"},
+  {"n": "NABON - OÑA 01", "nom": "NBON-Nabon (E)-Oña (O)/Bellavista Cuenca (A)-F01-D01-DB", "dist": 20, "cuad": "ONA INT 01", "estado": "ACTIVA", "fibra": 48, "activos": 11, "disp": 4, "aten": 33, "pct": 0.0833, "inicio": "NABON", "fin": "MANGA LA PAZ", "lat1": -3.340539, "lng1": -79.065932, "lat2": -3.311109, "lng2": -79.137567, "prov": "AZUAY"},
+  {"n": "ONA - JIMA 01", "nom": "CUE-Bellavista Cuenca (A)/Oña (O)-F01-BB", "dist": 65, "cuad": "ONA INT 01", "estado": "ACTIVA", "fibra": 48, "activos": 11, "disp": 4, "aten": 33, "pct": 0.0833, "inicio": "JIMA", "fin": "ONA", "lat1": -3.142976, "lng1": -79.021337, "lat2": -3.471774, "lng2": -79.15456, "prov": "AZUAY"},
+  {"n": "GUALLETURO - TRONCAL 01", "nom": "CNR-Gualleturo cue (E)/La Troncal 2 (O)-Zhud (O)-F01-D01-DB", "dist": 45, "cuad": "GLT INT 01", "estado": "ACTIVA", "fibra": 48, "activos": 1, "disp": 38, "aten": 9, "pct": 0.7917, "inicio": "GUALLETURO", "fin": "TRONCAL", "lat1": -2.525743, "lng1": -79.130602, "lat2": -2.430215, "lng2": -79.337135, "prov": "CAÑAR"},
+  {"n": "GUALLETURO - ZHUD 01", "nom": "CNR-Gualleturo cue (E)/Zhud (O)-La Troncal 2 (O)-F02-D02-DB", "dist": 55, "cuad": "GLT INT 01", "estado": "ACTIVA", "fibra": 48, "activos": 2, "disp": 26, "aten": 20, "pct": 0.5417, "inicio": "GUALLETURO", "fin": "MANGA DERIVACION", "lat1": -2.525743, "lng1": -79.130602, "lat2": -2.466966, "lng2": -79.106253, "prov": "CAÑAR"},
+  {"n": "ZHUD - TRONCAL 01", "nom": "CNR-La Troncal 2 (E)/Zhud (O)-F01-BB", "dist": 80, "cuad": "GLT INT 01", "estado": "ACTIVA", "fibra": 48, "activos": 7, "disp": 29, "aten": 12, "pct": 0.6042, "inicio": "JAVIN", "fin": "ZHUD", "lat1": -2.466966, "lng1": -79.106253, "lat2": -2.459628, "lng2": -79.004278, "prov": "CAÑAR"},
+  {"n": "SANTA ISABEL - GIRON 01", "nom": "SISB-Giron(E)/Santa Isabel(O)-F01-BB", "dist": 30, "cuad": "STA INT 01", "estado": "ACTIVA", "fibra": 48, "activos": 9, "disp": 35, "aten": 4, "pct": 0.7292, "inicio": "SANTA ISABEL", "fin": "GIRON", "lat1": -3.275125, "lng1": -79.313987, "lat2": -3.160773, "lng2": -79.146007, "prov": "AZUAY"},
+  {"n": "GIRON - SAN FERNANDO 01", "nom": "GIR-Giron (NE)/San Fernando  (E)-F01-BB", "dist": 25, "cuad": "STA INT 01", "estado": "ACTIVA", "fibra": 24, "activos": 6, "disp": 3, "aten": 15, "pct": 0.125, "inicio": "GIRON", "fin": "SAN FERNANDO", "lat1": -3.160773, "lng1": -79.146007, "lat2": -3.146454, "lng2": -79.251621, "prov": "AZUAY"},
+  {"n": "SAN FERNANDO - SANTA ISABEL 01", "nom": "SISB-San Fernando (E)- Santa Isabel (O)/ El Guabo(O)-F02-D01-DB", "dist": 25, "cuad": "STA INT 01", "estado": "ACTIVA", "fibra": 48, "activos": 1, "disp": 43, "aten": 4, "pct": 0.8958, "inicio": "SAN FERNANDO", "fin": "SANTA ISABEL DER", "lat1": -3.146454, "lng1": -79.251621, "lat2": -3.247479, "lng2": -79.235797, "prov": "AZUAY"},
+  {"n": "SANTA ISABEL - CASACAY 01", "nom": "SISB-Santa Isabel (O)/ El Guabo (E)-F01-BB", "dist": 70, "cuad": "STA INT 01", "estado": "ACTIVA", "fibra": 48, "activos": 12, "disp": 15, "aten": 21, "pct": 0.3125, "inicio": "SANTA ISABEL", "fin": "CASACAY", "lat1": -3.275125, "lng1": -79.313987, "lat2": -3.310604, "lng2": -79.529827, "prov": "AZUAY"},
+  {"n": "SANTA ISABEL - PUCARA 01", "nom": "SISB-Santa Isabel (O)/ Pucara Santa Isabel (E)-F01-BB", "dist": 40, "cuad": "STA INT 02", "estado": "ACTIVA", "fibra": 48, "activos": 3, "disp": 22, "aten": 23, "pct": 0.4583, "inicio": "SANTA ISABEL", "fin": "PUCARA", "lat1": -3.275125, "lng1": -79.313987, "lat2": -3.223119, "lng2": -79.470911, "prov": "AZUAY"},
+  {"n": "SANTA ISABEL - PUCARA 02", "nom": "SISB-Pucara (E)- Santa Isabel (O)/ El Guabo(O)-F02-D02-DB", "dist": 60, "cuad": "STA INT 02", "estado": "LIBERADA", "fibra": 48, "activos": 0, "disp": 48, "aten": 0, "pct": 1.0, "inicio": "SANTA ISABEL", "fin": "PUCARA", "lat1": -3.275125, "lng1": -79.313987, "lat2": -3.30963, "lng2": -79.510538, "prov": "AZUAY"},
+  {"n": "MACAS - CHUWITAYO 01", "nom": "MCS-Macas sdh (O)/Chuwitayo(E)-F01-BB", "dist": 70, "cuad": "SUC INT 02", "estado": "ACTIVA", "fibra": 48, "activos": 10, "disp": 23, "aten": 15, "pct": 0.4792, "inicio": "MACAS", "fin": "CHUWITAYO", "lat1": -2.312062, "lng1": -78.121505, "lat2": -1.90897, "lng2": -77.813988, "prov": "MORONA SANTIAGO"},
+  {"n": "MACAS - MENDEZ 01", "nom": "MCS-Macas sdh (O)/Sucua (E)-F01-BB", "dist": 80, "cuad": "SUC INT 01", "estado": "ACTIVA", "fibra": 48, "activos": 6, "disp": 39, "aten": 3, "pct": 0.8125, "inicio": "MACAS", "fin": "MENDEZ", "lat1": -2.312062, "lng1": -78.121505, "lat2": -2.719794, "lng2": -78.3201, "prov": "MORONA SANTIAGO"},
+  {"n": "MENDEZ - TIWINZA 01", "nom": "MDZ-Tiwintza (E)/Mendez SDH (O)-F01-BB", "dist": 105, "cuad": "SUC INT 01", "estado": "ACTIVA", "fibra": 48, "activos": 4, "disp": 32, "aten": 12, "pct": 0.6667, "inicio": "MENDEZ", "fin": "TIWINZA", "lat1": -2.719794, "lng1": -78.3201, "lat2": -3.048502, "lng2": -78.005579, "prov": "MORONA SANTIAGO"},
+  {"n": "SANTA ANA - LOGROÑO 01", "nom": "MCS-Logroño (E)/Santa Ana cue (E)-F01-BB", "dist": 60, "cuad": "SUC INT 02", "estado": "ACTIVA", "fibra": 48, "activos": 12, "disp": 24, "aten": 12, "pct": 0.5, "inicio": "SANTA ANA", "fin": "LOGROÑO", "lat1": -2.303847, "lng1": -78.100065, "lat2": -2.645649, "lng2": -78.204598, "prov": "MORONA SANTIAGO"},
+  {"n": "MENDEZ - PAHUANCAY 01", "nom": "MDZ-Mendez SDH (O)/Pahuancay (O)-F01-BB", "dist": 85, "cuad": "SUC INT 01", "estado": "ACTIVA", "fibra": 48, "activos": 6, "disp": 25, "aten": 17, "pct": 0.5208, "inicio": "MENDEZ", "fin": "PAHUANCAY", "lat1": -2.719794, "lng1": -78.3201, "lat2": -2.636189, "lng2": -78.602039, "prov": "MORONA SANTIAGO"},
+  {"n": "MENDEZ - SAN JUAN BOSCO 01", "nom": "SJB-San Juan Bosco (E)/Limon Indanza (NE)-F01-BB", "dist": 90, "cuad": "SUC INT 02", "estado": "ACTIVA", "fibra": 48, "activos": 4, "disp": 30, "aten": 14, "pct": 0.625, "inicio": "MENDEZ", "fin": "SAN JUAN BOSCO", "lat1": -2.719794, "lng1": -78.3201, "lat2": -3.122202, "lng2": -78.539931, "prov": "MORONA SANTIAGO"},
+  {"n": "LIMON - GUALACEO 01", "nom": "GLCO-Gualaceo (E)-Limon Indanza (E)/San Juan Bosco (E)/F01-D01-DB", "dist": 60, "cuad": "CUE INT 04", "estado": "ACTIVA", "fibra": 24, "activos": 0, "disp": 24, "aten": 0, "pct": 1.0, "inicio": "LIMON", "fin": "GUALACEO", "lat1": -2.971079, "lng1": -78.431995, "lat2": -2.8887358, "lng2": -78.779591, "prov": "MORONA SANTIAGO"},
+  {"n": "LIMON - GUALAQUIZA 01", "nom": "LIM-B-Limon Indanza (E)/Gualaquiza (O)-F01-BB", "dist": 100, "cuad": "GQZ INT 01", "estado": "LIBERADA", "fibra": 48, "activos": 0, "disp": 48, "aten": 0, "pct": 1.0, "inicio": "LIMON", "fin": "GUALAQUIZA", "lat1": -2.971079, "lng1": -78.431995, "lat2": -3.404929, "lng2": -78.577337, "prov": "MORONA SANTIAGO"},
+  {"n": "GUALAQUIZA - SIGSIG 01", "nom": "GLQ-Gualaquiza  (O)/Granadilla (O)-F01-BB", "dist": 85, "cuad": "GQZ INT 01", "estado": "ACTIVA", "fibra": 12, "activos": 9, "disp": 1, "aten": 2, "pct": 0.0833, "inicio": "GUALAQUIZA", "fin": "SIGSIG", "lat1": -3.404929, "lng1": -78.577337, "lat2": -3.050557, "lng2": -78.793136, "prov": "MORONA SANTIAGO"},
+  {"n": "GUALAQUIZA - SAN JUAN BOSCO 01", "nom": "GLQ-Gualaquiza (O)/San Juan Bosco (E)-F01-BB", "dist": 60, "cuad": "GQZ INT 01", "estado": "ACTIVA", "fibra": 48, "activos": 6, "disp": 40, "aten": 2, "pct": 0.8333, "inicio": "GUALAQUIZA", "fin": "SAN JUAN BOSCO", "lat1": -3.404929, "lng1": -78.577337, "lat2": -3.122202, "lng2": -78.539931, "prov": "MORONA SANTIAGO"},
+  {"n": "GUALACEO - ÑUÑURCO 01", "nom": "GLCO-Gualaceo (E)/Ñuñurco (NE)-F01-BB", "dist": 55, "cuad": "CUE INT 02", "estado": "ACTIVA", "fibra": 48, "activos": 2, "disp": 46, "aten": 0, "pct": 0.9583, "inicio": "GUALACEO", "fin": "ÑUÑURCO", "lat1": -2.8887358, "lng1": -78.779591, "lat2": -2.761497, "lng2": -78.671846, "prov": "AZUAY"}];
+// Estado de cada ruta en el corte anterior (dashboard previo, cierre de septiembre)
+const CORTE_ANTERIOR = [{"disp": 13, "aten": 22, "activos": 13, "pct": 0.2708}, {"disp": 16, "aten": 18, "activos": 14, "pct": 0.3333}, {"disp": 23, "aten": 19, "activos": 6, "pct": 0.4792}, {"disp": 14, "aten": 27, "activos": 7, "pct": 0.2917}, {"disp": 9, "aten": 27, "activos": 12, "pct": 0.1875}, {"disp": 48, "aten": 0, "activos": 0, "pct": 1}, {"disp": 4, "aten": 33, "activos": 11, "pct": 0.0833}, {"disp": 13, "aten": 22, "activos": 13, "pct": 0.2708}, {"disp": 34, "aten": 12, "activos": 2, "pct": 0.7083}, {"disp": 41, "aten": 0, "activos": 7, "pct": 0.8542}, {"disp": 10, "aten": 12, "activos": 2, "pct": 0.4167}, {"disp": 36, "aten": 10, "activos": 2, "pct": 0.75}, {"disp": 6, "aten": 0, "activos": 6, "pct": 0.5}, {"disp": 39, "aten": 1, "activos": 8, "pct": 0.8125}, {"disp": 7, "aten": 16, "activos": 1, "pct": 0.2917}, {"disp": 14, "aten": 27, "activos": 7, "pct": 0.2917}, {"disp": 4, "aten": 33, "activos": 11, "pct": 0.0833}, {"disp": 4, "aten": 33, "activos": 11, "pct": 0.0833}, {"disp": 38, "aten": 9, "activos": 1, "pct": 0.7917}, {"disp": 26, "aten": 20, "activos": 2, "pct": 0.5417}, {"disp": 29, "aten": 12, "activos": 7, "pct": 0.6042}, {"disp": 35, "aten": 4, "activos": 9, "pct": 0.7292}, {"disp": 3, "aten": 15, "activos": 6, "pct": 0.125}, {"disp": 43, "aten": 4, "activos": 1, "pct": 0.8958}, {"disp": 15, "aten": 21, "activos": 12, "pct": 0.3125}, {"disp": 10, "aten": 35, "activos": 3, "pct": 0.2083}, {"disp": 48, "aten": 0, "activos": 0, "pct": 1}, {"disp": 23, "aten": 15, "activos": 10, "pct": 0.4792}, {"disp": 39, "aten": 3, "activos": 6, "pct": 0.8125}, {"disp": 32, "aten": 12, "activos": 4, "pct": 0.6667}, {"disp": 24, "aten": 12, "activos": 12, "pct": 0.5}, {"disp": 25, "aten": 17, "activos": 6, "pct": 0.5208}, {"disp": 30, "aten": 14, "activos": 4, "pct": 0.625}, {"disp": 24, "aten": 0, "activos": 0, "pct": 1}, {"disp": 48, "aten": 0, "activos": 0, "pct": 1}, {"disp": 1, "aten": 2, "activos": 9, "pct": 0.0833}, {"disp": 40, "aten": 2, "activos": 6, "pct": 0.8333}, {"disp": 46, "aten": 0, "activos": 2, "pct": 0.9583}];
+const INTERVENCIONES = [{"sem": 4, "mes": 7, "trabajo": "Revisión de mangas", "estado": "EJECUTADO", "ruta": "CUE-Bellavista Cuenca (A)/Giron (NE)-F01-BB", "hilos": 5},
+  {"sem": 4, "mes": 7, "trabajo": "Revisión de mangas", "estado": "EJECUTADO", "ruta": "SISB-Giron(E)/Santa Isabel(O)-F01-BB", "hilos": 5},
+  {"sem": 3, "mes": 7, "trabajo": "Cambio de tramo", "estado": "EJECUTADO", "ruta": "CNR-Gualleturo cue (E)/Zhud (O)-La Troncal 2 (O)-F02-D02-DB", "hilos": 24},
+  {"sem": 1, "mes": 8, "trabajo": "Revisión de mangas", "estado": "EJECUTADO", "ruta": "CUE-Bellavista Cuenca (A)/Sigsig (E)-F01-BB", "hilos": 6},
+  {"sem": 2, "mes": 8, "trabajo": "Estandarización de ODF", "estado": "EJECUTADO", "ruta": "PAU-Villaflor (NE)/Paute(O)-F01-BB", "hilos": 12},
+  {"sem": 4, "mes": 8, "trabajo": "Revisión de mangas", "estado": "EJECUTADO", "ruta": "CNR-Gualleturo cue (E)/La Troncal 2 (O)-Zhud (O)-F01-D01-DB", "hilos": 36},
+  {"sem": 1, "mes": 9, "trabajo": "Revisión de mangas", "estado": "EJECUTADO", "ruta": "NBN-Nabon (E)-Bellavista Cuenca (A)/Oña (O)/F01-D02-DB", "hilos": 14},
+  {"sem": 2, "mes": 9, "trabajo": "Cambio de tramo", "estado": "EJECUTADO", "ruta": "CNR-La Troncal 2 (E)/Zhud (O)-F01-BB", "hilos": 11},
+  {"sem": 3, "mes": 9, "trabajo": "Cambio de tramo", "estado": "CANCELADO", "ruta": "NBON-Nabon (E)-Oña (O)/Bellavista Cuenca (A)-F01-D01-DB", "hilos": null},
+  {"sem": 2, "mes": 10, "trabajo": "Revisión de mangas", "estado": "EJECUTADO", "ruta": "SISB-Santa Isabel (O)/ Pucara Santa Isabel (E)-F01-BB", "hilos": 24},
+  {"sem": 3, "mes": 10, "trabajo": "Revisión de mangas", "estado": "EJECUTADO", "ruta": "NBON-Nabon (E)-Oña (O)/Bellavista Cuenca (A)-F01-D01-DB", "hilos": 12},
+  {"sem": 4, "mes": 10, "trabajo": "Revisión de mangas", "estado": "CANCELADO", "ruta": "SISB-Giron(E)/Santa Isabel(O)-F01-BB", "hilos": null},
+  {"sem": 2, "mes": 11, "trabajo": "Revisión de mangas", "estado": "PLANIFICADO", "ruta": "SISB-Giron(E)/Santa Isabel(O)-F01-BB", "hilos": null},
+  {"sem": 3, "mes": 11, "trabajo": "Revisión de mangas", "estado": "PLANIFICADO", "ruta": "NBON-Nabon (E)-Oña (O)/Bellavista Cuenca (A)-F01-D01-DB", "hilos": null},
+  {"sem": 4, "mes": 11, "trabajo": "Revisión de mangas", "estado": "PLANIFICADO", "ruta": "GIR-Giron (NE)/San Fernando (E)-F01-BB", "hilos": null}];
 
 // ─── HELPERS ─────────────────────────────────────────────────────────────────
-
+const COLORES = {verde:'#16a34a',amarillo:'#d99a06',naranja:'#ea580c',rojo:'#dc2626',liberada:'#7c3aed'};
 function colorClass(pct, estado) {
   if (estado === "LIBERADA") return "liberada";
   if (pct >= 0.75) return "verde";
@@ -592,486 +423,351 @@ function colorClass(pct, estado) {
   if (pct >= 0.25) return "naranja";
   return "rojo";
 }
-function colorHex(pct, estado) {
-  if (estado === "LIBERADA") return "var(--liberada)";
-  if (pct >= 0.75) return "var(--verde)";
-  if (pct >= 0.50) return "var(--amarillo)";
-  if (pct >= 0.25) return "var(--naranja)";
-  return "var(--rojo)";
+function colorHex(pct, estado) { return COLORES[colorClass(pct, estado)]; }
+const norm = s => String(s||'').replace(/\s+/g,'').toLowerCase();
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+// Vincular cada intervención con la ruta del Resumen por nomenclatura
+INTERVENCIONES.forEach(i => {
+  const idx = RUTAS.findIndex(r => norm(r.nom) === norm(i.ruta));
+  i.idx = idx >= 0 ? idx : null;
+});
+
+// ─── ESTADOS POR MES ─────────────────────────────────────────────────────────
+// Noviembre (actual) = Resumen vigente.
+// Octubre (inicio) = corte anterior real (cierre de septiembre).
+// Jul–Sep (inicio) = estimados: corte anterior menos hilos recuperados en
+// intervenciones ejecutadas desde ese mes hasta septiembre.
+const MESES_HIST = [
+  { mes: 7,  lbl: 'Julio',      tag: 'estimado', tipo: 'est' },
+  { mes: 8,  lbl: 'Agosto',     tag: 'estimado', tipo: 'est' },
+  { mes: 9,  lbl: 'Septiembre', tag: 'estimado', tipo: 'est' },
+  { mes: 10, lbl: 'Octubre',    tag: 'corte previo', tipo: 'prev' },
+  { mes: 11, lbl: 'Noviembre',  tag: 'actual', tipo: 'actual' },
+];
+const MES_NOM = {7:'Julio',8:'Agosto',9:'Septiembre',10:'Octubre',11:'Noviembre'};
+
+function rutasParaMes(mes) {
+  if (mes === 11) return RUTAS;
+  const base = RUTAS.map((r, k) => ({ ...r, ...CORTE_ANTERIOR[k] }));
+  if (mes === 10) return base;
+  return base.map((r, k) => {
+    let rec = 0;
+    INTERVENCIONES.forEach(i => {
+      if (i.estado === 'EJECUTADO' && i.mes >= mes && i.mes <= 9 && i.idx === k && i.hilos) rec += i.hilos;
+    });
+    if (!rec) return r;
+    const disp = Math.max(0, r.disp - rec);
+    const aten = Math.min(r.fibra - r.activos, r.aten + (r.disp - disp));
+    return { ...r, disp, aten, pct: r.fibra ? disp / r.fibra : 0 };
+  });
 }
 
-// ─── MAPA SVG ────────────────────────────────────────────────────────────────
+let mesActivo = 11;
+let rangoActivo = null;
+let rutasVista = RUTAS;
 
+// ─── KPIs ────────────────────────────────────────────────────────────────────
+function stats(rs) {
+  const activas = rs.filter(r => r.estado !== 'LIBERADA');
+  const fib = activas.reduce((s,r)=>s+r.fibra,0);
+  const disp = activas.reduce((s,r)=>s+r.disp,0);
+  return {
+    total: rs.length,
+    liberadas: rs.filter(r=>r.estado==='LIBERADA').length,
+    fib, disp, pct: disp/fib*100,
+    criticas: activas.filter(r=>r.pct<0.25).length,
+    aten: activas.reduce((s,r)=>s+r.aten,0),
+  };
+}
+function deltaHTML(v, invert, unit='') {
+  if (v === null) return '';
+  const r = Math.round(v*10)/10;
+  if (r === 0) return `<span class="delta flat">= 0${unit}</span>`;
+  const good = invert ? r < 0 : r > 0;
+  return `<span class="delta ${good?'up':'down'}">${r>0?'▲':'▼'} ${Math.abs(r)}${unit}</span>`;
+}
+function renderKPIs(rs, mes) {
+  const s = stats(rs);
+  const prevMes = mes > 7 ? mes - 1 : null;
+  const p = prevMes ? stats(rutasParaMes(prevMes)) : null;
+  const vs = prevMes ? ` vs ${MES_NOM[prevMes].slice(0,3)}` : '';
+  const kpis = [
+    {lbl:'Total rutas', val:s.total, sub:`${s.liberadas} liberadas · ${s.total-s.liberadas} activas`},
+    {lbl:'Disponibilidad global', val:s.pct.toFixed(1)+'%', d: p ? deltaHTML(s.pct-p.pct,false,' pp') : '', sub:`${s.disp} / ${s.fib} hilos en rutas activas`},
+    {lbl:'Rutas críticas (<25%)', val:s.criticas, d: p ? deltaHTML(s.criticas-p.criticas,true) : '', sub:'Requieren intervención'},
+    {lbl:'Hilos atenuados', val:s.aten, d: p ? deltaHTML(s.aten-p.aten,true) : '', sub:'Por recuperar en rutas activas'},
+  ];
+  document.getElementById('kpi-row').innerHTML = kpis.map(k=>`
+    <div class="kpi-card card">
+      <div class="kpi-label">${k.lbl}</div>
+      <div class="kpi-val">${k.val}${k.d||''}</div>
+      <div class="kpi-sub">${k.sub}${k.d?`<span style="color:var(--text-dim)">${vs}</span>`:''}</div>
+    </div>`).join('');
+}
+
+// ─── MAPA ────────────────────────────────────────────────────────────────────
+const SVGNS = 'http://www.w3.org/2000/svg';
+function el(tag, attrs) { const e = document.createElementNS(SVGNS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); return e; }
 function buildMap() {
   const svg = document.getElementById('mapa-svg');
-
-  // Bounding box de coordenadas
   const lats = RUTAS.flatMap(r => [r.lat1, r.lat2]);
   const lngs = RUTAS.flatMap(r => [r.lng1, r.lng2]);
   const minLat = Math.min(...lats), maxLat = Math.max(...lats);
   const minLng = Math.min(...lngs), maxLng = Math.max(...lngs);
-
   const W = 900, H = 580, PAD = 50;
+  const px = lng => PAD + (lng - minLng) / (maxLng - minLng) * (W - PAD*2);
+  const py = lat => H - (PAD + (lat - minLat) / (maxLat - minLat) * (H - PAD*2));
 
-  function px(lng) { return PAD + (lng - minLng) / (maxLng - minLng) * (W - PAD*2); }
-  function py(lat) { return PAD + (lat - minLat) / (maxLat - minLat) * (H - PAD*2); }
-  // lat aumenta hacia abajo en SVG (sur = valor mayor en lat negativo)
-  // como las lats son negativas, minLat (más negativo) = más sur = debe ir abajo
-  function pyf(lat) { return H - (PAD + (lat - minLat) / (maxLat - minLat) * (H - PAD*2)); }
+  const defs = el('defs', {});
+  defs.innerHTML = `<radialGradient id="mapbg" cx="50%" cy="45%" r="70%"><stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#f1f5fb"/></radialGradient>
+    <pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0 L0 0 0 30" fill="none" stroke="#1d4ed8" stroke-opacity="0.06"/></pattern>`;
+  svg.appendChild(defs);
+  svg.appendChild(el('rect', {width:W, height:H, fill:'url(#mapbg)', rx:8}));
+  svg.appendChild(el('rect', {width:W, height:H, fill:'url(#grid)', rx:8}));
 
-  // Fondo
-  const rect = document.createElementNS('http://www.w3.org/2000/svg','rect');
-  rect.setAttribute('width',W); rect.setAttribute('height',H);
-  rect.setAttribute('fill','#e8eef4'); rect.setAttribute('rx','0');
-  svg.appendChild(rect);
-
-  // Dibujar líneas de rutas
   RUTAS.forEach((r,i) => {
-    const x1=px(r.lng1), y1=pyf(r.lat1), x2=px(r.lng2), y2=pyf(r.lat2);
-    const cls = colorClass(r.pct, r.estado);
-    const colorMap = {verde:'#22c55e',amarillo:'#f59e0b',naranja:'#f97316',rojo:'#ef4444',liberada:'#38bdf8'};
-    const col = colorMap[cls];
-
-    // Línea de glow
-    const glow = document.createElementNS('http://www.w3.org/2000/svg','line');
-    glow.setAttribute('x1',x1); glow.setAttribute('y1',y1);
-    glow.setAttribute('x2',x2); glow.setAttribute('y2',y2);
-    glow.setAttribute('stroke',col);
-    glow.setAttribute('stroke-width','5');
-    glow.setAttribute('stroke-opacity','0.15');
-    glow.setAttribute('stroke-linecap','round');
-    svg.appendChild(glow);
-
-    // Línea principal
-    const line = document.createElementNS('http://www.w3.org/2000/svg','line');
-    line.setAttribute('x1',x1); line.setAttribute('y1',y1);
-    line.setAttribute('x2',x2); line.setAttribute('y2',y2);
-    line.setAttribute('stroke',col);
-    line.setAttribute('stroke-width', r.estado==='LIBERADA' ? '1.5' : '2.5');
-    line.setAttribute('stroke-linecap','round');
+    const x1=px(r.lng1), y1=py(r.lat1), x2=px(r.lng2), y2=py(r.lat2);
+    const col = colorHex(r.pct, r.estado);
+    svg.appendChild(el('line', {x1,y1,x2,y2,stroke:col,'stroke-width':7,'stroke-opacity':0.14,'stroke-linecap':'round','data-glow':i}));
+    const line = el('line', {x1,y1,x2,y2,stroke:col,'stroke-width': r.estado==='LIBERADA'?1.8:2.6,'stroke-linecap':'round','data-idx':i,class:'ruta'});
     if (r.estado === 'LIBERADA') line.setAttribute('stroke-dasharray','6 4');
-    line.style.cursor = 'pointer';
-    line.dataset.idx = i;
-
-    line.addEventListener('mouseenter', (e) => showTooltip(e, r));
+    line.addEventListener('mouseenter', e => showTooltip(e, rutasVista[i]));
     line.addEventListener('mousemove', moveTooltip);
     line.addEventListener('mouseleave', hideTooltip);
-    line.addEventListener('click', () => abrirModal(r));
+    line.addEventListener('click', () => abrirModal(i));
     svg.appendChild(line);
-
-    // Punto inicio
-    const c1 = document.createElementNS('http://www.w3.org/2000/svg','circle');
-    c1.setAttribute('cx',x1); c1.setAttribute('cy',y1); c1.setAttribute('r','5');
-    c1.setAttribute('fill','#ffffff'); c1.setAttribute('stroke',col); c1.setAttribute('stroke-width','2');
-    svg.appendChild(c1);
-
-    // Punto fin
-    const c2 = document.createElementNS('http://www.w3.org/2000/svg','circle');
-    c2.setAttribute('cx',x2); c2.setAttribute('cy',y2); c2.setAttribute('r','4');
-    c2.setAttribute('fill',col); c2.setAttribute('opacity','0.8');
-    svg.appendChild(c2);
   });
 
-  // Etiquetas de nodos principales (únicos)
   const nodos = {};
   RUTAS.forEach(r => {
-    const k1=`${r.lat1},${r.lng1}`, k2=`${r.lat2},${r.lng2}`;
-    if (!nodos[k1]) nodos[k1]={label:r.inicio,x:px(r.lng1),y:pyf(r.lat1)};
-    if (!nodos[k2]) nodos[k2]={label:r.fin,x:px(r.lng2),y:pyf(r.lat2)};
+    const k1=`${r.lat1.toFixed(3)},${r.lng1.toFixed(3)}`, k2=`${r.lat2.toFixed(3)},${r.lng2.toFixed(3)}`;
+    if (!nodos[k1]) nodos[k1]={label:r.inicio,x:px(r.lng1),y:py(r.lat1)};
+    if (!nodos[k2]) nodos[k2]={label:r.fin,x:px(r.lng2),y:py(r.lat2)};
   });
   Object.values(nodos).forEach(nd => {
-    const t = document.createElementNS('http://www.w3.org/2000/svg','text');
-    t.setAttribute('x', nd.x + 7); t.setAttribute('y', nd.y + 4);
-    t.setAttribute('font-size','8'); t.setAttribute('fill','#475569');
-    t.setAttribute('font-family','Inter,sans-serif');
+    svg.appendChild(el('circle', {cx:nd.x, cy:nd.y, r:3.6, fill:'#ffffff', stroke:'#0a2a86', 'stroke-width':1.6}));
+    const izq = nd.x > W - 110;
+    const t = el('text', {x: izq ? nd.x-7 : nd.x+7, y:nd.y+3, 'text-anchor': izq ? 'end' : 'start', 'font-size':8.5, fill:'#334766', 'font-weight':600, 'font-family':'Inter,sans-serif', 'paint-order':'stroke', stroke:'#ffffff', 'stroke-width':3, 'stroke-linejoin':'round'});
     t.textContent = nd.label;
     svg.appendChild(t);
   });
 }
+function actualizarMapa(rs) {
+  const svg = document.getElementById('mapa-svg');
+  svg.querySelectorAll('line[data-idx]').forEach(line => {
+    const i = +line.dataset.idx, r = rs[i], col = colorHex(r.pct, r.estado);
+    line.setAttribute('stroke', col);
+    svg.querySelector(`line[data-glow="${i}"]`).setAttribute('stroke', col);
+  });
+  const m = MESES_HIST.find(x=>x.mes===mesActivo);
+  document.getElementById('map-estado').textContent = `Mostrando: ${m.lbl} (${m.tag})`;
+}
 
 // ─── TOOLTIP ─────────────────────────────────────────────────────────────────
 function showTooltip(e, r) {
-  const tt = document.getElementById('tooltip');
   document.getElementById('tt-ruta').textContent = r.n;
-  document.getElementById('tt-nodos').textContent = `${r.inicio} → ${r.fin}`;
+  document.getElementById('tt-nodos').textContent = `${r.inicio} → ${r.fin} · ${r.fibra} hilos`;
   document.getElementById('tt-disp').textContent = r.disp;
   document.getElementById('tt-act').textContent = r.activos;
-  document.getElementById('tt-total').textContent = r.fibra;
+  document.getElementById('tt-aten').textContent = r.aten;
   document.getElementById('tt-pct').textContent = r.estado==='LIBERADA' ? 'LIBERADA' : (r.pct*100).toFixed(1)+'%';
-  tt.style.display = 'block';
+  document.getElementById('tooltip').style.display = 'block';
   moveTooltip(e);
 }
 function moveTooltip(e) {
   const tt = document.getElementById('tooltip');
-  const x = e.clientX + 14, y = e.clientY - 20;
-  tt.style.left = Math.min(x, window.innerWidth - 280)+'px';
-  tt.style.top = Math.max(10, y)+'px';
+  tt.style.left = Math.min(e.clientX + 14, window.innerWidth - 285)+'px';
+  tt.style.top = Math.max(10, e.clientY - 20)+'px';
 }
 function hideTooltip() { document.getElementById('tooltip').style.display='none'; }
 
-// ─── KPIs GLOBALES ────────────────────────────────────────────────────────────
-function buildKPIs() {
-  const activas = RUTAS.filter(r=>r.estado!=='LIBERADA');
-  const totalFibra = activas.reduce((s,r)=>s+r.fibra,0);
-  const totalDisp  = activas.reduce((s,r)=>s+r.disp,0);
-  const criticas   = RUTAS.filter(r=>r.pct<0.25&&r.estado!=='LIBERADA').length;
-  const prom       = (totalDisp/totalFibra*100).toFixed(1);
-
-  const kpis = [
-    {lbl:'Total rutas',        val:RUTAS.length, sub:`${RUTAS.filter(r=>r.estado==='LIBERADA').length} liberadas`},
-    {lbl:'Disponibilidad global', val:prom+'%',  sub:`${totalDisp} / ${totalFibra} hilos`},
-    {lbl:'Rutas críticas (<25%)', val:criticas,  sub:'Requieren intervención urgente'},
-    {lbl:'Hilos por recuperar',   val:activas.reduce((s,r)=>s+r.aten,0), sub:'En rutas activas'},
-  ];
-  document.getElementById('kpi-row').innerHTML = kpis.map(k=>`
-    <div class="kpi-card">
-      <div class="kpi-label">${k.lbl}</div>
-      <div class="kpi-val">${k.val}</div>
-      <div class="kpi-sub">${k.sub}</div>
-    </div>
-  `).join('');
-}
-
-// ─── INDICADORES DE RANGO ─────────────────────────────────────────────────────
-// rangoActivo: estado del panel de rangos
-let rangoActivo = null;
-
-// buildRangos() reemplazada por renderRangosHist()
-
-// ─── MODAL ────────────────────────────────────────────────────────────────────
-// Datos de hilos por ruta (simplificado a estado general)
-const HILO_DATA = {
-  "CUENCA - CANAR 01": {hilos:[{e:"OCUPADO"},{e:"OCUPADO"},{e:"OK"},{e:"OK"},{e:"CAIDO"},{e:"CAIDO"},{e:"OK"},{e:"CAIDO"},{e:"OK"},{e:"OCUPADO"},{e:"CAIDO"},{e:"OCUPADO"},{e:"OK"},{e:"OK"},{e:"CAIDO"},{e:"OCUPADO"},{e:"OK"},{e:"OCUPADO"},{e:"OK"},{e:"OK"},{e:"OK"},{e:"OCUPADO"},{e:"OCUPADO"},{e:"CAIDO"},{e:"OCUPADO"},{e:"CAIDO"},{e:"OCUPADO"},{e:"OCUPADO"},{e:"CAIDO"},{e:"CAIDO"},{e:"OCUPADO"},{e:"OK"},{e:"OK"},{e:"CAIDO"},{e:"CAIDO"},{e:"OCUPADO"},{e:"OK"},{e:"CAIDO"},{e:"CAIDO"},{e:"CAIDO"},{e:"CAIDO"},{e:"CAIDO"},{e:"CAIDO"},{e:"CAIDO"},{e:"CAIDO"},{e:"CAIDO"},{e:"CAIDO"},{e:"OCUPADO"}]},
-};
-
-function abrirModal(r) {
-  if (typeof r === 'string') r = JSON.parse(r);
-  document.getElementById('modal-title').textContent = r.n;
-  document.getElementById('modal-sub').textContent = `${r.inicio} → ${r.fin} · ${r.prov} · ${r.cuad}`;
-
-  const pct = r.estado==='LIBERADA' ? 100 : Math.round(r.pct*100);
-  const col = colorHex(r.pct, r.estado);
-
-  document.getElementById('modal-stats').innerHTML = `
-    <div class="mstat"><div class="mstat-val" style="color:${col}">${pct}%</div><div class="mstat-lbl">Disponibilidad</div></div>
-    <div class="mstat"><div class="mstat-val" style="color:var(--verde)">${r.disp}</div><div class="mstat-lbl">Hilos OK</div></div>
-    <div class="mstat"><div class="mstat-val" style="color:var(--amarillo)">${r.activos}</div><div class="mstat-lbl">Con enlace</div></div>
-    <div class="mstat"><div class="mstat-val" style="color:var(--rojo)">${r.aten}</div><div class="mstat-lbl">Por recuperar</div></div>
-  `;
-
-  // Generar representación de hilos basada en los totales
-  const hilosGrid = document.getElementById('hilo-grid');
-  hilosGrid.innerHTML = '';
-  const totalHilos = r.fibra;
-  const okH = r.disp;
-  const ocH = r.activos;
-  const caH = r.aten;
-  let cnt = {ok:0, oc:0, ca:0};
-  for (let i=0; i<totalHilos; i++) {
-    let e, cls, lbl;
-    if (cnt.ok < okH) { e='OK'; cls='ok'; lbl='OK'; cnt.ok++; }
-    else if (cnt.oc < ocH) { e='OCUPADO'; cls='ocupado'; lbl='ENLACE'; cnt.oc++; }
-    else { e='CAIDO'; cls='caido'; lbl='CAÍDO'; cnt.ca++; }
-    const chip = document.createElement('div');
-    chip.className = `hilo-chip ${cls}`;
-    chip.innerHTML = `<div class="hilo-num">H${String(i+1).padStart(2,'0')}</div>${lbl}`;
-    hilosGrid.appendChild(chip);
-  }
-
-  document.getElementById('modal-overlay').classList.add('open');
-}
-
-function cerrarModal(e) {
-  if (e.target === document.getElementById('modal-overlay'))
-    document.getElementById('modal-overlay').classList.remove('open');
-}
-
-// ─── HISTÓRICO POR MES ────────────────────────────────────────────────────────
-// Estado ACTUAL = septiembre (después de todas las intervenciones ejecutadas).
-// Para reconstruir meses anteriores, se RESTAN los hilos recuperados
-// en las intervenciones ejecutadas DESDE ese mes en adelante.
-
-// Mapa ruta-intervenida → nombre en RUTAS[]
-const RUTA_MATCH = {
-  'CUE-Bellavista Cuenca (A)/Giron (NE)-F01-BB':                        'CUENCA - GIRON 01',
-  'SISB-Giron(E)/Santa Isabel(O)-F01-BB':                               'SANTA ISABEL - GIRON 01',
-  'CNR-Gualleturo cue (E)/Zhud (O)-La Troncal 2 (O)-F02-D02-DB':       'GUALLETURO - ZHUD 01',
-  'CUE-Bellavista Cuenca (A)/Sigsig (E)-F01-BB':                        'CUENCA - SIGSIG 01',
-  'PAU-Villaflor (NE)/Paute(O)-F01-BB':                                 'VILLAFLOR - PAUTE 01',
-  'CNR-Gualleturo cue (E)/La Troncal 2 (O)-Zhud (O)-F01-D01-DB':       'GUALLETURO - TRONCAL 01',
-  'CNR-La Troncal 2 (E)/Zhud (O)-F01-BB':                               'ZHUD - TRONCAL 01',
-};
-
-// Mes actual = octubre 2025; meses con datos: 7=Jul, 8=Ago, 9=Sep + "Actual"
-const MESES_HIST = [
-  { mes: 7,    lbl: 'Julio',      sub: 'Antes de intervenciones Jul' },
-  { mes: 8,    lbl: 'Agosto',     sub: 'Después de interv. Jul' },
-  { mes: 9,    lbl: 'Septiembre', sub: 'Después de interv. Ago' },
-  { mes: null, lbl: 'Actual',     sub: 'Estado a la fecha (Sep ejecutado)' },
+// ─── RANGOS ──────────────────────────────────────────────────────────────────
+const RANGOS = [
+  { id:'verde',    label:'Disponibles', rango:'75–100%', filtro: r => r.estado!=='LIBERADA' && r.pct >= 0.75 },
+  { id:'amarillo', label:'Medio',       rango:'50–75%',  filtro: r => r.estado!=='LIBERADA' && r.pct >= 0.50 && r.pct < 0.75 },
+  { id:'naranja',  label:'Bajo',        rango:'25–50%',  filtro: r => r.estado!=='LIBERADA' && r.pct >= 0.25 && r.pct < 0.50 },
+  { id:'rojo',     label:'Crítico',     rango:'0–25%',   filtro: r => r.estado!=='LIBERADA' && r.pct < 0.25 },
+  { id:'liberada', label:'Liberadas',   rango:'Sin servicio activo', filtro: r => r.estado==='LIBERADA' },
 ];
-
-const MESES_NOM = ['','Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
-let mesHistActivo = null; // null = estado actual
-
-// Calcula hilos de una ruta para un mes dado (restar acumulado desde ese mes)
-function dispParaMes(rutaNombre, mesDesde) {
-  const r = RUTAS.find(x => x.n === rutaNombre);
-  if (!r) return null;
-  if (mesDesde === null) return { disp: r.disp, aten: r.aten, fibra: r.fibra, pct: r.pct };
-
-  // Hilos recuperados en intervenciones EJECUTADAS >= mesDesde
-  let recuperados = 0;
-  INTERVENCIONES.forEach(i => {
-    if (i.estado !== 'EJECUTADO') return;
-    if (i.mes < mesDesde) return;
-    const match = RUTA_MATCH[i.ruta.trim()];
-    if (match === rutaNombre && i.hilos) recuperados += i.hilos;
-  });
-
-  const disp = Math.max(0, r.disp - recuperados);
-  const aten = Math.min(r.fibra, r.aten + recuperados);
-  const pct  = r.fibra > 0 ? disp / r.fibra : 0;
-  return { disp, aten, fibra: r.fibra, pct };
-}
-
-// Genera copia de RUTAS ajustada al mes
-function rutasParaMes(mes) {
-  return RUTAS.map(r => {
-    const hist = dispParaMes(r.n, mes);
-    if (!hist) return r;
-    return { ...r, disp: hist.disp, aten: hist.aten, pct: hist.pct };
-  });
-}
-
-function buildHistSelector() {
-  const tabs = document.getElementById('mes-tabs');
-  tabs.innerHTML = MESES_HIST.map(m => {
-    const intervsDelMes = INTERVENCIONES.filter(i => i.mes === m.mes);
-    const hayPlanif = intervsDelMes.some(i => i.estado === 'PLANIFICADA');
-    const totalH = intervsDelMes.filter(i=>i.estado==='EJECUTADO').reduce((s,i)=>s+(i.hilos||0),0);
-    const badge = totalH > 0 ? `<span class="mes-badge ${hayPlanif?'planif':''}">${totalH > 0 ? '+'+totalH : ''}</span>` : '';
-    return `<button class="mes-tab ${m.mes===null?'activo':''} ${hayPlanif?'planif':''}"
-      onclick="seleccionarMes(${m.mes===null?'null':m.mes}, this)"
-    >${badge}${m.lbl}</button>`;
+function renderRangos(rs) {
+  document.getElementById('rangos-grid').innerHTML = RANGOS.map(rg => {
+    const rutas = rs.filter(rg.filtro);
+    const d = rutas.reduce((s,r)=>s+r.disp,0), f = rutas.reduce((s,r)=>s+r.fibra,0);
+    return `<div class="rango-card card ${rg.id}${rangoActivo===rg.id?' activo':''}" id="rango-${rg.id}" onclick="toggleRango('${rg.id}')">
+      <div class="rango-label" style="color:${COLORES[rg.id]}">${rg.label}</div>
+      <div class="rango-val" style="color:${COLORES[rg.id]}">${rutas.length}</div>
+      <div class="rango-rango">${rg.rango}</div>
+      <div class="rango-sub">${d} disp. / ${f} hilos</div>
+      <div class="rango-chevron">›</div></div>`;
   }).join('');
-
-  renderHistorial(null);
+  if (rangoActivo) renderPanel(RANGOS.find(r=>r.id===rangoActivo), rs);
 }
-
-function seleccionarMes(mes, btn) {
-  mesHistActivo = mes;
-  document.querySelectorAll('.mes-tab').forEach(b => b.classList.remove('activo'));
-  btn.classList.add('activo');
-  renderHistorial(mes);
-}
-
-function renderHistorial(mes) {
-  const config = MESES_HIST.find(m => m.mes === mes) || MESES_HIST[MESES_HIST.length-1];
-  const rutasHist = rutasParaMes(mes);
-
-  // Actualizar KPIs con datos históricos
-  renderKPIsHist(rutasHist, config);
-
-  // Actualizar mapa — recolorear líneas
-  actualizarMapaColor(rutasHist);
-
-  // Actualizar indicadores de rango
-  renderRangosHist(rutasHist);
-
-  // Mostrar info + tabla de intervenciones del mes
-  const infoEl = document.getElementById('hist-info');
-  const wrapEl = document.getElementById('interv-wrap');
-
-  if (mes === null) {
-    infoEl.style.display = 'none';
-    wrapEl.style.display = 'none';
-    return;
-  }
-
-  const intervsMes = INTERVENCIONES.filter(i => i.mes === mes);
-  const totalH = intervsMes.filter(i=>i.estado==='EJECUTADO').reduce((s,i)=>s+(i.hilos||0),0);
-
-  infoEl.style.display = 'flex';
-  infoEl.innerHTML = `
-    <div style="flex:1">
-      <div style="margin-bottom:6px;color:var(--text);font-weight:600;">
-        ${config.lbl} 2025 — ${config.sub}
-        ${totalH > 0 ? `· <span style="color:var(--verde)">+${totalH} hilos recuperados este mes</span>` : ''}
-      </div>
-      <div class="hist-interv-lista">
-        ${intervsMes.map(i => `
-          <span class="hist-interv-chip ${i.estado==='PLANIFICADA'?'planif':''}">
-            Sem ${i.sem} · ${i.trabajo} · ${i.ruta.trim().split('/')[0]}
-            ${i.hilos ? ' · +'+i.hilos+' hilos' : ''}
-          </span>
-        `).join('')}
-      </div>
-    </div>
-  `;
-
-  // Tabla
-  wrapEl.style.display = 'block';
-  document.getElementById('interv-titulo').textContent =
-    `Intervenciones de ${config.lbl} 2025`;
-  document.querySelector('#tabla-interv tbody').innerHTML = intervsMes.map(i => `
-    <tr>
-      <td style="color:var(--text-muted);font-family:var(--mono)">Sem ${i.sem}</td>
-      <td>${i.trabajo}</td>
-      <td style="font-size:11px">${i.ruta.trim()}</td>
-      <td><span class="badge-estado badge-${i.estado.toLowerCase()}">${i.estado}</span></td>
-      <td style="font-family:var(--mono);font-weight:600;color:${i.hilos?'var(--verde)':'var(--text-muted)'}">
-        ${i.hilos != null ? '+'+i.hilos : '—'}
-      </td>
-    </tr>
-  `).join('');
-}
-
-// KPIs ajustados al mes histórico
-function renderKPIsHist(rutasHist, config) {
-  const activas = rutasHist.filter(r=>r.estado!=='LIBERADA');
-  const totalFibra = activas.reduce((s,r)=>s+r.fibra,0);
-  const totalDisp  = activas.reduce((s,r)=>s+r.disp,0);
-  const criticas   = rutasHist.filter(r=>r.pct<0.25&&r.estado!=='LIBERADA').length;
-  const prom       = (totalDisp/totalFibra*100).toFixed(1);
-
-  document.getElementById('kpi-row').innerHTML = [
-    {lbl:'Total rutas',         val:rutasHist.length, sub:`${rutasHist.filter(r=>r.estado==='LIBERADA').length} liberadas`},
-    {lbl:'Disponibilidad global',val:prom+'%',         sub:`${totalDisp} / ${totalFibra} hilos`},
-    {lbl:'Rutas críticas (<25%)',val:criticas,          sub:'Requieren intervención'},
-    {lbl:'Hilos por recuperar', val:activas.reduce((s,r)=>s+r.aten,0), sub:`Estado: ${config.lbl}`},
-  ].map(k=>`
-    <div class="kpi-card">
-      <div class="kpi-label">${k.lbl}</div>
-      <div class="kpi-val">${k.val}</div>
-      <div class="kpi-sub">${k.sub}</div>
-    </div>
-  `).join('');
-}
-
-// Rangos ajustados al mes histórico
-function renderRangosHist(rutasHist) {
-  const RANGOS_LOC = [
-    { id:'verde',   cls:'verde',   label:'Disponibles', rango:'75–100%', color:'var(--verde)',
-      filtro: r => r.estado!=='LIBERADA' && r.pct >= 0.75 },
-    { id:'amarillo',cls:'amarillo',label:'Medio',        rango:'50–75%',  color:'var(--amarillo)',
-      filtro: r => r.estado!=='LIBERADA' && r.pct >= 0.50 && r.pct < 0.75 },
-    { id:'naranja', cls:'naranja', label:'Bajo',         rango:'25–50%',  color:'var(--naranja)',
-      filtro: r => r.estado!=='LIBERADA' && r.pct >= 0.25 && r.pct < 0.50 },
-    { id:'rojo',    cls:'rojo',    label:'Crítico',      rango:'0–25%',   color:'var(--rojo)',
-      filtro: r => r.estado!=='LIBERADA' && r.pct < 0.25 },
-  ];
-
-  const grid = document.getElementById('rangos-grid');
-  grid.innerHTML = RANGOS_LOC.map(rg => {
-    const rutas = rutasHist.filter(rg.filtro);
-    const totalDisp = rutas.reduce((s,r)=>s+r.disp,0);
-    const totalFib  = rutas.reduce((s,r)=>s+r.fibra,0);
-    const wasActivo = rangoActivo === rg.id;
-    return `
-      <div class="rango-card ${rg.cls}${wasActivo?' activo':''}" id="rango-${rg.id}"
-           onclick="toggleRangoHist('${rg.id}')">
-        <div class="rango-label" style="color:${rg.color}">${rg.label}</div>
-        <div class="rango-val"   style="color:${rg.color}">${rutas.length}</div>
-        <div class="rango-rango">${rg.rango}</div>
-        <div class="rango-sub">${totalDisp} disp. / ${totalFib} total</div>
-        <div class="rango-chevron">›</div>
-      </div>
-    `;
-  }).join('');
-
-  // Si había un panel abierto, refrescarlo con datos históricos
-  if (rangoActivo) {
-    const rg = RANGOS_LOC.find(r=>r.id===rangoActivo);
-    const rutas = rutasHist.filter(rg.filtro);
-    renderPanelRutas(rg, rutas);
-  }
-}
-
-function toggleRangoHist(id) {
-  // Buscar las rutas según el mes activo
-  const RANGOS_LOC = [
-    { id:'verde',   cls:'verde',   label:'Disponibles', rango:'75–100%', color:'var(--verde)',   filtro: r => r.estado!=='LIBERADA' && r.pct >= 0.75 },
-    { id:'amarillo',cls:'amarillo',label:'Medio',        rango:'50–75%',  color:'var(--amarillo)',filtro: r => r.estado!=='LIBERADA' && r.pct >= 0.50 && r.pct < 0.75 },
-    { id:'naranja', cls:'naranja', label:'Bajo',         rango:'25–50%',  color:'var(--naranja)', filtro: r => r.estado!=='LIBERADA' && r.pct >= 0.25 && r.pct < 0.50 },
-    { id:'rojo',    cls:'rojo',    label:'Crítico',      rango:'0–25%',   color:'var(--rojo)',    filtro: r => r.estado!=='LIBERADA' && r.pct < 0.25 },
-  ];
-  const rg = RANGOS_LOC.find(r=>r.id===id);
-  const rutasHist = rutasParaMes(mesHistActivo);
+function toggleRango(id) {
   const panel = document.getElementById('panel-rutas');
-
-  if (rangoActivo === id) {
-    rangoActivo = null;
-    panel.classList.remove('abierto');
-    document.getElementById('rango-'+id).classList.remove('activo');
-    return;
-  }
+  if (rangoActivo === id) { rangoActivo = null; panel.classList.remove('abierto'); document.getElementById('rango-'+id).classList.remove('activo'); return; }
   if (rangoActivo) document.getElementById('rango-'+rangoActivo).classList.remove('activo');
   rangoActivo = id;
   document.getElementById('rango-'+id).classList.add('activo');
-  renderPanelRutas(rg, rutasHist.filter(rg.filtro));
-  panel.classList.remove('abierto');
-  requestAnimationFrame(()=>{ panel.classList.add('abierto'); });
-  setTimeout(()=>{ panel.scrollIntoView({behavior:'smooth', block:'nearest'}); }, 50);
+  renderPanel(RANGOS.find(r=>r.id===id), rutasVista);
+  panel.classList.add('abierto');
+  setTimeout(()=>panel.scrollIntoView({behavior:'smooth', block:'nearest'}), 60);
+}
+function renderPanel(rg, rs) {
+  const prev = mesActivo > 7 ? rutasParaMes(mesActivo-1) : null;
+  const items = rs.map((r,i)=>({r,i})).filter(o=>rg.filtro(o.r)).sort((a,b)=>a.r.pct-b.r.pct);
+  document.getElementById('panel-titulo').textContent = `${rg.label} (${rg.rango}) — ${items.length} rutas · ${MES_NOM[mesActivo]}`;
+  document.getElementById('panel-grid').innerHTML = items.map(({r,i}) => {
+    const col = colorHex(r.pct, r.estado), pct = Math.round(r.pct*100);
+    const dd = prev ? r.disp - prev[i].disp : 0;
+    return `<div class="panel-item ${colorClass(r.pct,r.estado)}" onclick="abrirModal(${i})">
+      ${dd>0?`<span class="pi-new">+${dd} hilos</span>`:''}
+      <div class="pi-nombre" title="${esc(r.n)}">${esc(r.n)}</div>
+      <div class="pi-nodos">${esc(r.inicio)} → ${esc(r.fin)}</div>
+      <div class="pi-bar-wrap"><div class="pi-bar" style="width:${pct}%;background:${col}"></div></div>
+      <div class="pi-nums"><div class="pi-pct" style="color:${col}">${pct}%</div><div class="pi-det">${r.disp} disp · ${r.aten} aten<br>${r.fibra} hilos</div></div>
+    </div>`;
+  }).join('') || '<div style="font-size:12px;color:var(--text-muted)">Sin rutas en este rango.</div>';
 }
 
-function renderPanelRutas(rg, rutas) {
-  document.getElementById('panel-titulo').textContent =
-    `${rg.label} (${rg.rango}) — ${rutas.length} rutas`;
-  document.getElementById('panel-grid').innerHTML = rutas.map(r => {
-    const cls = colorClass(r.pct, r.estado);
-    const col = colorHex(r.pct, r.estado);
-    const pct = Math.round(r.pct*100);
-    return `
-      <div class="panel-item ${cls}" onclick='abrirModal(${JSON.stringify(r).replace(/'/g,"&#39;")})'>
-        <div class="pi-nombre">${r.n}</div>
-        <div class="pi-nodos">${r.inicio} → ${r.fin}</div>
-        <div class="pi-bar-wrap">
-          <div class="pi-bar" style="width:${pct}%;background:${col}"></div>
-        </div>
-        <div class="pi-nums">
-          <div class="pi-pct" style="color:${col}">${pct}%</div>
-          <div class="pi-det">${r.disp} disp<br>${r.fibra} total</div>
-        </div>
-      </div>
-    `;
+// ─── RESUMEN DE INTERVENCIONES ───────────────────────────────────────────────
+function renderResumenInterv() {
+  const meses = [7,8,9,10,11];
+  const tot = meses.map(m => INTERVENCIONES.filter(i=>i.mes===m && i.estado==='EJECUTADO').reduce((s,i)=>s+(i.hilos||0),0));
+  const plan = meses.map(m => INTERVENCIONES.filter(i=>i.mes===m && i.estado==='PLANIFICADO').length);
+  const max = Math.max(...tot, 1);
+  document.getElementById('bars').innerHTML = meses.map((m,k) => `
+    <div class="bar-row"><span class="lbl">${MES_NOM[m]}</span>
+      <div class="bar-track">${tot[k] ? `<div class="bar-fill" style="width:${tot[k]/max*100}%"></div>` : (plan[k] ? `<div class="bar-fill planif" style="width:100%"></div>` : '')}</div>
+      <span class="val">${tot[k] ? '+'+tot[k] : (plan[k] ? `<span style="color:var(--amarillo);font-weight:500">${plan[k]} plan.</span>` : '—')}</span></div>`).join('');
+  const c = e => INTERVENCIONES.filter(i=>i.estado===e).length;
+  document.getElementById('estado-grid').innerHTML = [
+    ['EJECUTADO','Ejecutados','verde'],['PLANIFICADO','Planificados','amarillo'],['CANCELADO','Cancelados','gris']
+  ].map(([e,l,cl]) => `<div class="estado-box" style="background:var(--${cl}-bg);border-color:var(--${cl}-border);color:var(--${cl})"><div class="v">${c(e)}</div><div class="l">${l}</div></div>`).join('');
+  const total = tot.reduce((a,b)=>a+b,0);
+  document.getElementById('estado-total').innerHTML = `Total recuperado Jul–Oct: <strong>+${total} hilos</strong> en ${c('EJECUTADO')} trabajos ejecutados.`;
+}
+
+// ─── HISTÓRICO ───────────────────────────────────────────────────────────────
+function buildTabs() {
+  document.getElementById('mes-tabs').innerHTML = MESES_HIST.map(m => {
+    const iv = INTERVENCIONES.filter(i => i.mes === m.mes);
+    const h = iv.filter(i=>i.estado==='EJECUTADO').reduce((s,i)=>s+(i.hilos||0),0);
+    const p = iv.filter(i=>i.estado==='PLANIFICADO').length;
+    const badge = h ? `<span class="mes-badge">+${h}</span>` : (p ? `<span class="mes-badge planif">${p} plan.</span>` : '');
+    return `<button class="mes-tab ${m.mes===mesActivo?'activo':''}" onclick="seleccionarMes(${m.mes}, this)">${badge}${m.lbl}<span class="tag">${m.tag}</span></button>`;
+  }).join('');
+}
+function seleccionarMes(mes, btn) {
+  mesActivo = mes;
+  document.querySelectorAll('.mes-tab').forEach(b => b.classList.remove('activo'));
+  btn.classList.add('activo');
+  render();
+}
+function render() {
+  rutasVista = rutasParaMes(mesActivo);
+  renderKPIs(rutasVista, mesActivo);
+  actualizarMapa(rutasVista);
+  renderRangos(rutasVista);
+  renderHistInfo();
+}
+function reflejo(i) {
+  // Solo verificable en octubre: comparamos corte previo vs Resumen vigente
+  if (i.mes !== 10 || i.estado !== 'EJECUTADO') return null;
+  if (i.idx === null) return {txt:'Ruta no encontrada en Resumen', cls:'warn'};
+  const d = RUTAS[i.idx].disp - CORTE_ANTERIOR[i.idx].disp;
+  if (d >= (i.hilos||0)) return {txt:`Sí (+${d})`, cls:'ok'};
+  if (d <= 0) return {txt:`No reflejado (0 de +${i.hilos})`, cls:'warn'};
+  return {txt:`Parcial: +${d} de +${i.hilos}`, cls:'warn'};
+}
+function renderHistInfo() {
+  const m = MESES_HIST.find(x=>x.mes===mesActivo);
+  const iv = INTERVENCIONES.filter(i => i.mes === mesActivo).sort((a,b)=>a.sem-b.sem);
+  const h = iv.filter(i=>i.estado==='EJECUTADO').reduce((s,i)=>s+(i.hilos||0),0);
+  const desc = {
+    est: `Estado <strong>al inicio de ${m.lbl}</strong>, estimado a partir del corte previo restando los hilos recuperados desde este mes.`,
+    prev: `Estado <strong>al inicio de Octubre</strong> según el corte anterior (cierre de septiembre, versión previa del dashboard).`,
+    actual: `Estado <strong>actual</strong> según la hoja Resumen del Excel vigente. Trabajos de noviembre en planificación.`,
+  }[m.tipo];
+  let notas = '';
+  const sinRuta = iv.filter(i => i.idx === null && i.estado === 'EJECUTADO');
+  if (sinRuta.length) notas += `<div class="nota warn">⚠ ${sinRuta.length} trabajo(s) ejecutado(s) con una nomenclatura que no coincide con ninguna ruta del Resumen (${sinRuta.map(i=>esc(i.ruta)).join(', ')}). Sus hilos no se reflejan en el mapa ni en los totales por ruta.</div>`;
+  if (mesActivo === 10) {
+    const dReal = RUTAS.reduce((s,r,k)=>s + (r.disp - CORTE_ANTERIOR[k].disp), 0);
+    notas += `<div class="nota info">Conciliación Octubre → Noviembre: los trabajos de octubre reportan <strong>+${h} hilos</strong>; la hoja Resumen refleja <strong>+${dReal} hilos</strong> disponibles respecto al corte previo.</div>`;
+  }
+  document.getElementById('hist-info').innerHTML = `${desc}${h?` · <span style="color:var(--verde);font-weight:600">+${h} hilos recuperados en ${m.lbl}</span>`:''}${notas}`;
+
+  const wrap = document.getElementById('interv-wrap');
+  wrap.style.display = iv.length ? 'block' : 'none';
+  document.getElementById('interv-titulo').textContent = `Trabajos de ${m.lbl}`;
+  const showRefl = mesActivo === 10;
+  document.getElementById('th-refl').style.display = showRefl ? '' : 'none';
+  document.querySelector('#tabla-interv tbody').innerHTML = iv.map(i => {
+    const rf = reflejo(i);
+    const rutaCell = i.idx !== null
+      ? `<span class="ruta-link" onclick="abrirModal(${i.idx})">${esc(i.ruta)}</span><div style="font-size:10px;color:var(--text-muted);margin-top:2px">${esc(RUTAS[i.idx].n)}</div>`
+      : `<span class="ruta-nolink">${esc(i.ruta)}</span><div style="font-size:10px;color:var(--amarillo);margin-top:2px">Sin coincidencia en Resumen</div>`;
+    return `<tr>
+      <td style="color:var(--text-muted);font-family:var(--mono)">Sem ${i.sem}</td>
+      <td>${esc(i.trabajo)}</td>
+      <td style="font-size:11px">${rutaCell}</td>
+      <td><span class="badge-estado badge-${i.estado.toLowerCase()}">${i.estado}</span></td>
+      <td style="font-family:var(--mono);font-weight:600;color:${i.hilos?'var(--verde)':'var(--text-muted)'}">${i.hilos ? '+'+i.hilos : '—'}</td>
+      <td style="display:${showRefl?'':'none'}">${rf ? `<span class="refl" style="color:${rf.cls==='ok'?'var(--verde)':'var(--naranja)'}">${rf.txt}</span>` : '<span class="refl" style="color:var(--text-dim)">—</span>'}</td>
+    </tr>`;
   }).join('');
 }
 
-// Actualizar colores del mapa SVG según datos históricos
-function actualizarMapaColor(rutasHist) {
-  const svg = document.getElementById('mapa-svg');
-  const lineas = svg.querySelectorAll('line[data-idx]');
-  const colorMap = {verde:'#22c55e',amarillo:'#f59e0b',naranja:'#f97316',rojo:'#ef4444',liberada:'#38bdf8'};
-  lineas.forEach(line => {
-    const idx = parseInt(line.dataset.idx);
-    const r = rutasHist[idx];
-    if (!r) return;
-    const col = colorMap[colorClass(r.pct, r.estado)];
-    line.setAttribute('stroke', col);
-    // Actualizar también el glow (elemento anterior)
-    const prev = line.previousElementSibling;
-    if (prev && prev.tagName === 'line') prev.setAttribute('stroke', col);
-  });
+// ─── MODAL ───────────────────────────────────────────────────────────────────
+function abrirModal(i) {
+  const r = rutasVista[i];
+  document.getElementById('modal-title').textContent = r.n;
+  document.getElementById('modal-sub').innerHTML = `${esc(r.inicio)} → ${esc(r.fin)}<br><span style="font-family:var(--mono)">${esc(r.nom)}</span>`;
+  const pct = r.estado==='LIBERADA' ? 100 : Math.round(r.pct*100);
+  const col = colorHex(r.pct, r.estado);
+  document.getElementById('modal-stats').innerHTML = `
+    <div class="mstat"><div class="mstat-val" style="color:${col}">${r.estado==='LIBERADA'?'LIB':pct+'%'}</div><div class="mstat-lbl">Disponibilidad</div></div>
+    <div class="mstat"><div class="mstat-val" style="color:var(--verde)">${r.disp}</div><div class="mstat-lbl">Disponibles</div></div>
+    <div class="mstat"><div class="mstat-val" style="color:var(--amarillo)">${r.activos}</div><div class="mstat-lbl">Ocupados</div></div>
+    <div class="mstat"><div class="mstat-val" style="color:var(--rojo)">${r.aten}</div><div class="mstat-lbl">Atenuados</div></div>`;
+  document.getElementById('modal-meta').innerHTML = `
+    <div>Provincia<strong>${esc(r.prov)}</strong></div>
+    <div>Cuadrilla<strong>${esc(r.cuad)}</strong></div>
+    <div>Distancia<strong>${r.dist} km · ${r.fibra} hilos</strong></div>`;
+  const iv = INTERVENCIONES.filter(x => x.idx === i).sort((a,b)=>a.mes-b.mes||a.sem-b.sem);
+  document.getElementById('modal-hist').innerHTML = iv.length ? `
+    <div style="font-size:11px;color:var(--text-muted);margin-bottom:6px;">Intervenciones en esta ruta:</div>
+    <table><tbody>${iv.map(x=>`<tr><td style="font-family:var(--mono);color:var(--text-muted)">${MES_NOM[x.mes].slice(0,3)} · S${x.sem}</td><td>${esc(x.trabajo)}</td><td><span class="badge-estado badge-${x.estado.toLowerCase()}">${x.estado}</span></td><td style="font-family:var(--mono);color:var(--verde)">${x.hilos?'+'+x.hilos:'—'}</td></tr>`).join('')}</tbody></table>` : '';
+  const g = document.getElementById('hilo-grid'); g.innerHTML = '';
+  for (let k=0; k<r.fibra; k++) {
+    let cls, lbl;
+    if (k < r.disp) { cls='ok'; lbl='OK'; }
+    else if (k < r.disp + r.activos) { cls='ocupado'; lbl='OCUPADO'; }
+    else { cls='caido'; lbl='ATEN.'; }
+    const c = document.createElement('div');
+    c.className = `hilo-chip ${cls}`;
+    c.innerHTML = `<div class="hilo-num">H${String(k+1).padStart(2,'0')}</div>${lbl}`;
+    g.appendChild(c);
+  }
+  document.getElementById('modal-overlay').classList.add('open');
 }
+function cerrarModal(e) { if (e.target.id === 'modal-overlay') e.target.classList.remove('open'); }
+document.addEventListener('keydown', e => { if (e.key === 'Escape') document.getElementById('modal-overlay').classList.remove('open'); });
 
-// ─── RELOJ ────────────────────────────────────────────────────────────────────
+// ─── RELOJ ───────────────────────────────────────────────────────────────────
 function tick() {
   const now = new Date();
   document.getElementById('reloj').textContent =
-    now.toLocaleDateString('es-EC',{day:'2-digit',month:'short',year:'numeric'}) + ' ' +
+    now.toLocaleDateString('es-EC',{day:'2-digit',month:'short',year:'numeric'}) + ' · ' +
     now.toLocaleTimeString('es-EC',{hour:'2-digit',minute:'2-digit'});
 }
 
-// ─── INIT ─────────────────────────────────────────────────────────────────────
-// Alias para que los onclick del HTML original sigan funcionando
-function toggleRango(id) { toggleRangoHist(id); }
-
-buildKPIs();
 buildMap();
-renderRangosHist(RUTAS);
-buildHistSelector();
-tick();
-setInterval(tick, 30000);
+buildTabs();
+renderResumenInterv();
+render();
+tick(); setInterval(tick, 30000);
 </script>
 </body>
 </html>
