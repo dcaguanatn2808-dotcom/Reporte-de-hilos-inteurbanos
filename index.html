@@ -232,6 +232,23 @@
   .hilo-chip.ocupado { background: var(--amarillo-bg); border-color: var(--amarillo-border); color: var(--amarillo); }
   .hilo-num { font-weight: 700; font-size: 9px; color: var(--text-muted); }
 
+  /* LOADING OVERLAY */
+  #loading-overlay {
+    position: fixed; inset: 0; z-index: 9999;
+    background: rgba(248,250,252,0.94);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: 14px; backdrop-filter: blur(3px);
+  }
+  .spinner {
+    width: 36px; height: 36px; border-radius: 50%;
+    border: 3px solid var(--border);
+    border-top-color: #2563eb;
+    animation: spin 0.75s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  #loading-msg { font-size: 13px; color: var(--text-muted); text-align: center; max-width: 300px; line-height: 1.6; }
+
   footer { text-align: center; font-size: 10.5px; color: var(--text-muted); padding: 20px 16px; border-top: 1px solid var(--border); background: rgba(255,255,255,0.6); }
 
   @media (max-width: 1100px) { .rangos-grid { grid-template-columns: repeat(3, 1fr); }  }
@@ -251,6 +268,11 @@
 
 </head>
 <body>
+
+<div id="loading-overlay">
+  <div class="spinner"></div>
+  <div id="loading-msg">Conectando con el API…</div>
+</div>
 
 <header>
   <div class="logo-area">
@@ -354,11 +376,66 @@
   </div>
 </div>
 
-<footer>TELCONET S.A. · Infraestructura Interurbana · Región Austro · Datos: Resumen + Intervención (Excel vigente)</footer>
+<footer>TELCONET S.A. · Infraestructura Interurbana · Región Austro · Datos en tiempo real vía Google Sheets API · Refresco automático cada 5 min</footer>
 
 <script>
-// ─── DATOS (generados desde RESUMEN DE HILOS INTERURBANOS2.xlsx) ─────────────
-const RUTAS = [{"n": "CUENCA - CANAR 01", "nom": "CUE-Bellavista Cuenca (A)/ColonCañar (NE)-F01-BB", "dist": 65, "cuad": "CUE INT 01", "estado": "ACTIVA", "fibra": 48, "activos": 13, "disp": 13, "aten": 22, "pct": 0.2708, "inicio": "BELLAVISTA", "fin": "COLON CAÑAR", "lat1": -2.88881554, "lng1": -79.0126183, "lat2": -2.56605, "lng2": -78.938187, "prov": "AZUAY"},
+// ─── CONFIGURACIÓN DE APIs ────────────────────────────────────────────────────
+const API_BASE = 'https://script.google.com/macros/s/AKfycbzXFvd_ZdaWIjcrFPow5LxIVAoNwCi2erSIsSE4F7qDSDPmQLbhG-YmR7yUabLP9jw/exec';
+const API_RESUMEN   = `${API_BASE}?sheet=Resumen`;
+const API_INTERV    = `${API_BASE}?sheet=Intervenci%C3%B3n`;
+const API_DETALLE   = `${API_BASE}?sheet=Detalle%20rutas`;
+
+// ─── PARSEO DE DATOS ─────────────────────────────────────────────────────────
+function parseCoordStr(str) {
+  if (!str) return [NaN, NaN];
+  const p = String(str).split(',').map(s => parseFloat(s.trim()));
+  return p.length >= 2 && !isNaN(p[0]) && !isNaN(p[1]) ? p : [NaN, NaN];
+}
+
+function parsearResumen(rows) {
+  return rows.map(r => {
+    const [lat1, lng1] = parseCoordStr(r['COORDENADAS 1']);
+    const [lat2, lng2] = parseCoordStr(r['COORDENADAS 2']);
+    const fibra  = parseInt(r['FIBRA'])        || 0;
+    const disp   = parseInt(r['DISPONIBLES'])  || 0;
+    const aten   = parseInt(r['ATENUADOS'])    || 0;
+    const activos= parseInt(r['ACTIVOS'])      || 0;
+    return {
+      n:      String(r['RUTA']         || '').trim(),
+      nom:    String(r['NOMENCLATURA'] || r['NOMBRE'] || '').trim(),
+      dist:   parseFloat(r['DISTANCIA']) || 0,
+      cuad:   String(r['CUADRILLA']    || '').trim(),
+      estado: String(r['ESTADO']       || '').trim().toUpperCase(),
+      fibra, activos, disp, aten,
+      pct:    parseFloat(r['PORCENTAJE']) || (fibra ? disp/fibra : 0),
+      inicio: String(r['NODO INICIO']  || '').trim(),
+      fin:    String(r['NODO FIN']     || '').trim(),
+      lat1, lng1, lat2, lng2,
+      prov:   String(r['PROVINCIA']    || '').trim(),
+    };
+  });
+}
+
+function parsearIntervenciones(rows) {
+  return rows.map(r => ({
+    sem:     parseInt(r['SEMANA']) || 0,
+    mes:     parseInt(r['MES'])   || 0,
+    trabajo: String(r['TRABAJOS'] || '').trim(),
+    estado:  String(r['ESTADO']   || '').trim().toUpperCase(),
+    ruta:    String(r['RUTA INTERVENIDAS'] || r['RUTA INTERVENIDAS '] || '').trim(),
+    hilos:   (r['HILOS RECUPERADOS'] != null && r['HILOS RECUPERADOS'] !== '')
+               ? parseInt(r['HILOS RECUPERADOS']) : null,
+  }));
+}
+
+// ─── ESTADO GLOBAL ────────────────────────────────────────────────────────────
+let RUTAS          = [];
+let CORTE_ANTERIOR = [];
+let INTERVENCIONES = [];
+
+// ─── DATOS PLACEHOLDER (evita errores mientras carga) ────────────────────────
+// (Se reemplazarán al llegar la respuesta del API)
+const _RUTAS_PLACEHOLDER = [{"n": "CUENCA - CANAR 01", "nom": "CUE-Bellavista Cuenca (A)/ColonCañar (NE)-F01-BB", "dist": 65, "cuad": "CUE INT 01", "estado": "ACTIVA", "fibra": 48, "activos": 13, "disp": 13, "aten": 22, "pct": 0.2708, "inicio": "BELLAVISTA", "fin": "COLON CAÑAR", "lat1": -2.88881554, "lng1": -79.0126183, "lat2": -2.56605, "lng2": -78.938187, "prov": "AZUAY"},
   {"n": "CUENCA - SIGSIG 01", "nom": "CUE-Bellavista Cuenca (A)/Sigsig (E)-F01-BB", "dist": 55, "cuad": "CUE INT 01", "estado": "ACTIVA", "fibra": 48, "activos": 14, "disp": 16, "aten": 18, "pct": 0.3333, "inicio": "BELLAVISTA", "fin": "SIGSIG", "lat1": -2.88881554, "lng1": -79.0126183, "lat2": -3.050557, "lng2": -78.793136, "prov": "AZUAY"},
   {"n": "GUALACEO - SAN JUAN 01", "nom": "GLCO-Gualaceo (E)/Bellavista Cuenca (A)-Sigsig (E)-F02-BB", "dist": 20, "cuad": "CUE INT 01", "estado": "ACTIVA", "fibra": 48, "activos": 6, "disp": 23, "aten": 19, "pct": 0.4792, "inicio": "GUALACEO", "fin": "SAN JUAN", "lat1": -2.88873583, "lng1": -78.779591, "lat2": -3.050557, "lng2": -78.793136, "prov": "AZUAY"},
   {"n": "CUENCA - PAGUANCAY 01", "nom": "CUE-Bellavista Cuenca (A)/Pahuancay (O)-F01-BB", "dist": 85, "cuad": "CUE INT 02", "estado": "ACTIVA", "fibra": 48, "activos": 7, "disp": 14, "aten": 27, "pct": 0.2917, "inicio": "BELLAVISTA", "fin": "PAHUANCAY", "lat1": -2.88881554, "lng1": -79.0126183, "lat2": -2.636189, "lng2": -78.602039, "prov": "AZUAY"},
@@ -380,7 +457,7 @@ const RUTAS = [{"n": "CUENCA - CANAR 01", "nom": "CUE-Bellavista Cuenca (A)/Colo
   {"n": "GUALLETURO - ZHUD 01", "nom": "CNR-Gualleturo cue (E)/Zhud (O)-La Troncal 2 (O)-F02-D02-DB", "dist": 55, "cuad": "GLT INT 01", "estado": "ACTIVA", "fibra": 48, "activos": 2, "disp": 26, "aten": 20, "pct": 0.5417, "inicio": "GUALLETURO", "fin": "MANGA DERIVACION", "lat1": -2.525743, "lng1": -79.130602, "lat2": -2.466966, "lng2": -79.106253, "prov": "CAÑAR"},
   {"n": "ZHUD - TRONCAL 01", "nom": "CNR-La Troncal 2 (E)/Zhud (O)-F01-BB", "dist": 80, "cuad": "GLT INT 01", "estado": "ACTIVA", "fibra": 48, "activos": 7, "disp": 29, "aten": 12, "pct": 0.6042, "inicio": "JAVIN", "fin": "ZHUD", "lat1": -2.466966, "lng1": -79.106253, "lat2": -2.459628, "lng2": -79.004278, "prov": "CAÑAR"},
   {"n": "SANTA ISABEL - GIRON 01", "nom": "SISB-Giron(E)/Santa Isabel(O)-F01-BB", "dist": 30, "cuad": "STA INT 01", "estado": "ACTIVA", "fibra": 48, "activos": 9, "disp": 35, "aten": 4, "pct": 0.7292, "inicio": "SANTA ISABEL", "fin": "GIRON", "lat1": -3.275125, "lng1": -79.313987, "lat2": -3.160773, "lng2": -79.146007, "prov": "AZUAY"},
-  {"n": "GIRON - SAN FERNANDO 01", "nom": "GIR-Giron (NE)/San Fernando  (E)-F01-BB", "dist": 25, "cuad": "STA INT 01", "estado": "ACTIVA", "fibra": 24, "activos": 6, "disp": 3, "aten": 15, "pct": 0.125, "inicio": "GIRON", "fin": "SAN FERNANDO", "lat1": -3.160773, "lng1": -79.146007, "lat2": -3.146454, "lng2": -79.251621, "prov": "AZUAY"},
+  {"n": "GIRON - SAN FERNANDO 01", "nom": "GIR-Giron (NE)/San Fernando (E)-F01-BB", "dist": 25, "cuad": "STA INT 01", "estado": "ACTIVA", "fibra": 24, "activos": 6, "disp": 8, "aten": 10, "pct": 0.3333, "inicio": "GIRON", "fin": "SAN FERNANDO", "lat1": -3.160773, "lng1": -79.146007, "lat2": -3.146454, "lng2": -79.251621, "prov": "AZUAY"},
   {"n": "SAN FERNANDO - SANTA ISABEL 01", "nom": "SISB-San Fernando (E)- Santa Isabel (O)/ El Guabo(O)-F02-D01-DB", "dist": 25, "cuad": "STA INT 01", "estado": "ACTIVA", "fibra": 48, "activos": 1, "disp": 43, "aten": 4, "pct": 0.8958, "inicio": "SAN FERNANDO", "fin": "SANTA ISABEL DER", "lat1": -3.146454, "lng1": -79.251621, "lat2": -3.247479, "lng2": -79.235797, "prov": "AZUAY"},
   {"n": "SANTA ISABEL - CASACAY 01", "nom": "SISB-Santa Isabel (O)/ El Guabo (E)-F01-BB", "dist": 70, "cuad": "STA INT 01", "estado": "ACTIVA", "fibra": 48, "activos": 12, "disp": 15, "aten": 21, "pct": 0.3125, "inicio": "SANTA ISABEL", "fin": "CASACAY", "lat1": -3.275125, "lng1": -79.313987, "lat2": -3.310604, "lng2": -79.529827, "prov": "AZUAY"},
   {"n": "SANTA ISABEL - PUCARA 01", "nom": "SISB-Santa Isabel (O)/ Pucara Santa Isabel (E)-F01-BB", "dist": 40, "cuad": "STA INT 02", "estado": "ACTIVA", "fibra": 48, "activos": 3, "disp": 22, "aten": 23, "pct": 0.4583, "inicio": "SANTA ISABEL", "fin": "PUCARA", "lat1": -3.275125, "lng1": -79.313987, "lat2": -3.223119, "lng2": -79.470911, "prov": "AZUAY"},
@@ -396,23 +473,7 @@ const RUTAS = [{"n": "CUENCA - CANAR 01", "nom": "CUE-Bellavista Cuenca (A)/Colo
   {"n": "GUALAQUIZA - SIGSIG 01", "nom": "GLQ-Gualaquiza  (O)/Granadilla (O)-F01-BB", "dist": 85, "cuad": "GQZ INT 01", "estado": "ACTIVA", "fibra": 12, "activos": 9, "disp": 1, "aten": 2, "pct": 0.0833, "inicio": "GUALAQUIZA", "fin": "SIGSIG", "lat1": -3.404929, "lng1": -78.577337, "lat2": -3.050557, "lng2": -78.793136, "prov": "MORONA SANTIAGO"},
   {"n": "GUALAQUIZA - SAN JUAN BOSCO 01", "nom": "GLQ-Gualaquiza (O)/San Juan Bosco (E)-F01-BB", "dist": 60, "cuad": "GQZ INT 01", "estado": "ACTIVA", "fibra": 48, "activos": 6, "disp": 40, "aten": 2, "pct": 0.8333, "inicio": "GUALAQUIZA", "fin": "SAN JUAN BOSCO", "lat1": -3.404929, "lng1": -78.577337, "lat2": -3.122202, "lng2": -78.539931, "prov": "MORONA SANTIAGO"},
   {"n": "GUALACEO - ÑUÑURCO 01", "nom": "GLCO-Gualaceo (E)/Ñuñurco (NE)-F01-BB", "dist": 55, "cuad": "CUE INT 02", "estado": "ACTIVA", "fibra": 48, "activos": 2, "disp": 46, "aten": 0, "pct": 0.9583, "inicio": "GUALACEO", "fin": "ÑUÑURCO", "lat1": -2.8887358, "lng1": -78.779591, "lat2": -2.761497, "lng2": -78.671846, "prov": "AZUAY"}];
-// Estado de cada ruta en el corte anterior (dashboard previo, cierre de septiembre)
-const CORTE_ANTERIOR = [{"disp": 13, "aten": 22, "activos": 13, "pct": 0.2708}, {"disp": 16, "aten": 18, "activos": 14, "pct": 0.3333}, {"disp": 23, "aten": 19, "activos": 6, "pct": 0.4792}, {"disp": 14, "aten": 27, "activos": 7, "pct": 0.2917}, {"disp": 9, "aten": 27, "activos": 12, "pct": 0.1875}, {"disp": 48, "aten": 0, "activos": 0, "pct": 1}, {"disp": 4, "aten": 33, "activos": 11, "pct": 0.0833}, {"disp": 13, "aten": 22, "activos": 13, "pct": 0.2708}, {"disp": 34, "aten": 12, "activos": 2, "pct": 0.7083}, {"disp": 41, "aten": 0, "activos": 7, "pct": 0.8542}, {"disp": 10, "aten": 12, "activos": 2, "pct": 0.4167}, {"disp": 36, "aten": 10, "activos": 2, "pct": 0.75}, {"disp": 6, "aten": 0, "activos": 6, "pct": 0.5}, {"disp": 39, "aten": 1, "activos": 8, "pct": 0.8125}, {"disp": 7, "aten": 16, "activos": 1, "pct": 0.2917}, {"disp": 14, "aten": 27, "activos": 7, "pct": 0.2917}, {"disp": 4, "aten": 33, "activos": 11, "pct": 0.0833}, {"disp": 4, "aten": 33, "activos": 11, "pct": 0.0833}, {"disp": 38, "aten": 9, "activos": 1, "pct": 0.7917}, {"disp": 26, "aten": 20, "activos": 2, "pct": 0.5417}, {"disp": 29, "aten": 12, "activos": 7, "pct": 0.6042}, {"disp": 35, "aten": 4, "activos": 9, "pct": 0.7292}, {"disp": 3, "aten": 15, "activos": 6, "pct": 0.125}, {"disp": 43, "aten": 4, "activos": 1, "pct": 0.8958}, {"disp": 15, "aten": 21, "activos": 12, "pct": 0.3125}, {"disp": 10, "aten": 35, "activos": 3, "pct": 0.2083}, {"disp": 48, "aten": 0, "activos": 0, "pct": 1}, {"disp": 23, "aten": 15, "activos": 10, "pct": 0.4792}, {"disp": 39, "aten": 3, "activos": 6, "pct": 0.8125}, {"disp": 32, "aten": 12, "activos": 4, "pct": 0.6667}, {"disp": 24, "aten": 12, "activos": 12, "pct": 0.5}, {"disp": 25, "aten": 17, "activos": 6, "pct": 0.5208}, {"disp": 30, "aten": 14, "activos": 4, "pct": 0.625}, {"disp": 24, "aten": 0, "activos": 0, "pct": 1}, {"disp": 48, "aten": 0, "activos": 0, "pct": 1}, {"disp": 1, "aten": 2, "activos": 9, "pct": 0.0833}, {"disp": 40, "aten": 2, "activos": 6, "pct": 0.8333}, {"disp": 46, "aten": 0, "activos": 2, "pct": 0.9583}];
-const INTERVENCIONES = [{"sem": 4, "mes": 7, "trabajo": "Revisión de mangas", "estado": "EJECUTADO", "ruta": "CUE-Bellavista Cuenca (A)/Giron (NE)-F01-BB", "hilos": 5},
-  {"sem": 4, "mes": 7, "trabajo": "Revisión de mangas", "estado": "EJECUTADO", "ruta": "SISB-Giron(E)/Santa Isabel(O)-F01-BB", "hilos": 5},
-  {"sem": 3, "mes": 7, "trabajo": "Cambio de tramo", "estado": "EJECUTADO", "ruta": "CNR-Gualleturo cue (E)/Zhud (O)-La Troncal 2 (O)-F02-D02-DB", "hilos": 24},
-  {"sem": 1, "mes": 8, "trabajo": "Revisión de mangas", "estado": "EJECUTADO", "ruta": "CUE-Bellavista Cuenca (A)/Sigsig (E)-F01-BB", "hilos": 6},
-  {"sem": 2, "mes": 8, "trabajo": "Estandarización de ODF", "estado": "EJECUTADO", "ruta": "PAU-Villaflor (NE)/Paute(O)-F01-BB", "hilos": 12},
-  {"sem": 4, "mes": 8, "trabajo": "Revisión de mangas", "estado": "EJECUTADO", "ruta": "CNR-Gualleturo cue (E)/La Troncal 2 (O)-Zhud (O)-F01-D01-DB", "hilos": 36},
-  {"sem": 1, "mes": 9, "trabajo": "Revisión de mangas", "estado": "EJECUTADO", "ruta": "NBN-Nabon (E)-Bellavista Cuenca (A)/Oña (O)/F01-D02-DB", "hilos": 14},
-  {"sem": 2, "mes": 9, "trabajo": "Cambio de tramo", "estado": "EJECUTADO", "ruta": "CNR-La Troncal 2 (E)/Zhud (O)-F01-BB", "hilos": 11},
-  {"sem": 3, "mes": 9, "trabajo": "Cambio de tramo", "estado": "CANCELADO", "ruta": "NBON-Nabon (E)-Oña (O)/Bellavista Cuenca (A)-F01-D01-DB", "hilos": null},
-  {"sem": 2, "mes": 10, "trabajo": "Revisión de mangas", "estado": "EJECUTADO", "ruta": "SISB-Santa Isabel (O)/ Pucara Santa Isabel (E)-F01-BB", "hilos": 24},
-  {"sem": 3, "mes": 10, "trabajo": "Revisión de mangas", "estado": "EJECUTADO", "ruta": "NBON-Nabon (E)-Oña (O)/Bellavista Cuenca (A)-F01-D01-DB", "hilos": 12},
-  {"sem": 4, "mes": 10, "trabajo": "Revisión de mangas", "estado": "CANCELADO", "ruta": "SISB-Giron(E)/Santa Isabel(O)-F01-BB", "hilos": null},
-  {"sem": 2, "mes": 11, "trabajo": "Revisión de mangas", "estado": "PLANIFICADO", "ruta": "SISB-Giron(E)/Santa Isabel(O)-F01-BB", "hilos": null},
-  {"sem": 3, "mes": 11, "trabajo": "Revisión de mangas", "estado": "PLANIFICADO", "ruta": "NBON-Nabon (E)-Oña (O)/Bellavista Cuenca (A)-F01-D01-DB", "hilos": null},
-  {"sem": 4, "mes": 11, "trabajo": "Revisión de mangas", "estado": "PLANIFICADO", "ruta": "GIR-Giron (NE)/San Fernando (E)-F01-BB", "hilos": null}];
+// (placeholder — reemplazado al cargar el API)
 
 // ─── HELPERS ─────────────────────────────────────────────────────────────────
 const COLORES = {verde:'#16a34a',amarillo:'#d99a06',naranja:'#ea580c',rojo:'#dc2626',liberada:'#7c3aed'};
@@ -427,11 +488,13 @@ function colorHex(pct, estado) { return COLORES[colorClass(pct, estado)]; }
 const norm = s => String(s||'').replace(/\s+/g,'').toLowerCase();
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-// Vincular cada intervención con la ruta del Resumen por nomenclatura
-INTERVENCIONES.forEach(i => {
-  const idx = RUTAS.findIndex(r => norm(r.nom) === norm(i.ruta));
-  i.idx = idx >= 0 ? idx : null;
-});
+// Vincular intervenciones con rutas (se llama tras cargar ambas)
+function vincularIntervenciones() {
+  INTERVENCIONES.forEach(i => {
+    const idx = RUTAS.findIndex(r => norm(r.nom) === norm(i.ruta));
+    i.idx = idx >= 0 ? idx : null;
+  });
+}
 
 // ─── ESTADOS POR MES ─────────────────────────────────────────────────────────
 // Noviembre (actual) = Resumen vigente.
@@ -763,11 +826,93 @@ function tick() {
     now.toLocaleTimeString('es-EC',{hour:'2-digit',minute:'2-digit'});
 }
 
-buildMap();
-buildTabs();
-renderResumenInterv();
-render();
-tick(); setInterval(tick, 30000);
+// ─── CARGA DESDE API ──────────────────────────────────────────────────────────
+function mostrarSpinner(msg) {
+  document.getElementById('loading-overlay').style.display = 'flex';
+  document.getElementById('loading-msg').textContent = msg || 'Cargando datos…';
+}
+function ocultarSpinner() {
+  document.getElementById('loading-overlay').style.display = 'none';
+}
+function mostrarErrorApi(msg) {
+  document.getElementById('loading-overlay').style.display = 'flex';
+  document.getElementById('loading-msg').innerHTML =
+    `<span style="color:#dc2626">⚠ ${msg}</span><br>
+     <button onclick="cargarDesdeApi()" style="margin-top:12px;padding:6px 18px;background:#2563eb;color:#fff;border:none;border-radius:6px;cursor:pointer;font-size:12px;">Reintentar</button>`;
+}
+
+async function cargarDesdeApi() {
+  mostrarSpinner('Conectando con el API…');
+  try {
+    mostrarSpinner('Cargando Resumen de rutas…');
+    const [rRes, iRes] = await Promise.all([
+      fetch(API_RESUMEN),
+      fetch(API_INTERV),
+    ]);
+    if (!rRes.ok) throw new Error(`Resumen: HTTP ${rRes.status}`);
+    if (!iRes.ok) throw new Error(`Intervención: HTTP ${iRes.status}`);
+
+    const rData = await rRes.json();
+    const iData = await iRes.json();
+
+    // El API puede devolver array directo o { data: [...] }
+    const resumenRows = Array.isArray(rData) ? rData : (rData.data || rData.rows || []);
+    const intervRows  = Array.isArray(iData) ? iData : (iData.data || iData.rows || []);
+
+    RUTAS          = parsearResumen(resumenRows);
+    INTERVENCIONES = parsearIntervenciones(intervRows);
+
+    // CORTE_ANTERIOR: snapshot del estado actual antes de intervenciones de Nov+
+    // Se calcula restando hilos de intervenciones de meses >= 10 ejecutadas
+    CORTE_ANTERIOR = RUTAS.map((r, k) => {
+      let rec = 0;
+      INTERVENCIONES.forEach(i => {
+        if (i.estado === 'EJECUTADO' && i.mes >= 10 && i.idx === k && i.hilos) rec += i.hilos;
+      });
+      // CORTE_ANTERIOR = estado sin las intervenciones de oct en adelante
+      const disp = Math.max(0, r.disp - rec);
+      const aten = Math.min(r.fibra - r.activos, r.aten + (r.disp - disp));
+      return { disp, aten, activos: r.activos, pct: r.fibra ? disp / r.fibra : 0 };
+    });
+
+    vincularIntervenciones();
+    ocultarSpinner();
+    iniciarDashboard();
+
+    // Refresco automático cada 5 minutos
+    setInterval(async () => {
+      try {
+        const [rR, iR] = await Promise.all([fetch(API_RESUMEN), fetch(API_INTERV)]);
+        const rD = await rR.json(); const iD = await iR.json();
+        RUTAS = parsearResumen(Array.isArray(rD) ? rD : (rD.data || []));
+        INTERVENCIONES = parsearIntervenciones(Array.isArray(iD) ? iD : (iD.data || []));
+        vincularIntervenciones();
+        render();
+        buildMap();
+        buildTabs();
+        renderResumenInterv();
+        // Parpadeo del reloj para indicar refresco
+        const rel = document.getElementById('reloj');
+        rel.style.color = '#16a34a';
+        setTimeout(() => rel.style.color = '', 2000);
+      } catch(_) {}
+    }, 5 * 60 * 1000);
+
+  } catch (err) {
+    mostrarErrorApi(err.message || 'No se pudo conectar con el API.');
+  }
+}
+
+function iniciarDashboard() {
+  buildMap();
+  buildTabs();
+  renderResumenInterv();
+  render();
+}
+
+tick();
+setInterval(tick, 30000);
+cargarDesdeApi();
 </script>
 </body>
 </html>
